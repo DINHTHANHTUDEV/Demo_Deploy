@@ -21,6 +21,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.firewall.HttpFirewall;
 import org.springframework.security.web.firewall.StrictHttpFirewall;
+
 import static org.springframework.security.config.Customizer.withDefaults; // Dùng cho cors(withDefaults())
 
 @Configuration
@@ -53,69 +54,56 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.disable()) // Tắt CSRF vì dùng JWT (stateless)
-                .cors(withDefaults()) // Sử dụng cấu hình CORS mặc định (cần bean CorsConfigurationSource nếu muốn tùy chỉnh)
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // API không dùng session
-                .authenticationProvider(authenticationProvider()) // Khai báo AuthenticationProvider
+                .csrf(csrf -> csrf.disable())
+                .cors(withDefaults()) // Đảm bảo bạn có bean WebMvcConfigurer cấu hình CORS chi tiết
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authenticationProvider(authenticationProvider())
                 .authorizeHttpRequests(authorize -> authorize
+                        // *** THÊM DÒNG NÀY ĐỂ CHO PHÉP PREFLIGHT REQUESTS ***
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
                         // --- Public Routes (Không cần đăng nhập) ---
                         .requestMatchers(HttpMethod.GET,
                                 "/api/categories/**",
-                                "/api/products/**",                     // Xem sản phẩm, danh mục, chi tiết, tìm kiếm...
-                                "/api/products/{productId:\\d+}/reviews", // Xem reviews của sản phẩm
-                                "/api/articles", "/api/articles/**",    // Xem danh sách và chi tiết bài viết
-                                "/api/shipping-methods/active"          // Lấy các phương thức vận chuyển đang hoạt động (cho cả guest)
+                                "/api/products/**",
+                                "/api/products/{productId:\\d+}/reviews",
+                                "/api/articles", "/api/articles/**",
+                                "/api/shipping-methods/active"
                         ).permitAll()
                         .requestMatchers(HttpMethod.POST,
-                                "/api/auth/login", "/api/auth/register", // Đăng nhập, đăng ký
-                                "/api/cart", "/api/cart/items",         // Tạo cart mới, thêm item vào cart (cho cả guest)
-                                "/api/checkout/place-order"             // Cho phép Guest đặt hàng
+                                "/api/auth/login", "/api/auth/register",
+                                "/api/cart", "/api/cart/items",
+                                "/api/checkout/place-order"
                         ).permitAll()
                         .requestMatchers(HttpMethod.PUT,
-                                "/api/cart/items/**"                    // Cập nhật số lượng item trong cart (cho cả guest)
+                                "/api/cart/items/**"
                         ).permitAll()
                         .requestMatchers(HttpMethod.DELETE,
-                                "/api/cart", "/api/cart/items/**"       // Xóa cart hoặc xóa item khỏi cart (cho cả guest)
+                                "/api/cart", "/api/cart/items/**"
                         ).permitAll()
                         .requestMatchers(
-                                "/v3/api-docs/**",                      // Tài liệu OpenAPI v3
-                                "/swagger-ui/**",                       // Giao diện Swagger UI
-                                "/swagger-ui.html"                      // Trang Swagger UI
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html"
                         ).permitAll()
 
-                        // --- Authenticated Routes (Cần đăng nhập, không phân biệt Role) ---
+                        // --- Authenticated Routes (Cần đăng nhập) ---
                         .requestMatchers(HttpMethod.POST,
-                                "/api/products/{productId:\\d+}/reviews", // Gửi review mới
-                                "/api/articles/create"                  // Tạo bài viết mới (nếu user thường được phép)
-                                // Thêm các endpoint POST/PUT/DELETE khác của user cần login
+                                "/api/products/{productId:\\d+}/reviews",
+                                "/api/articles/create"
                         ).authenticated()
                         .requestMatchers(HttpMethod.GET,
-                                "/api/users/me",                       // Lấy thông tin user đang đăng nhập
-                                "/api/orders", "/api/orders/**",       // Lấy danh sách và chi tiết đơn hàng của user
-                                "/api/checkout/info"                   // Lấy thông tin đã lưu cho checkout (địa chỉ...)
-                                // Thêm các endpoint GET khác của user cần login
+                                "/api/users/me",
+                                "/api/orders", "/api/orders/**",
+                                "/api/checkout/info"
                         ).authenticated()
-                        // Các API checkout khác (nếu có) mà không phải place-order public
-                        // .requestMatchers("/api/checkout/calculate-fee").authenticated() // Ví dụ
 
                         // --- Admin Routes (Yêu cầu Role ADMIN) ---
-                        // Cách 1: Gom chung (nếu tất cả API admin đều bắt đầu bằng /api/admin)
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        /*
-                        // Cách 2: Khai báo chi tiết (nếu cần phân quyền admin khác nhau hoặc path không đồng nhất)
-                        .requestMatchers("/api/admin/stats/**").hasRole("ADMIN")
-                        .requestMatchers("/api/admin/promotions/**").hasRole("ADMIN")
-                        .requestMatchers("/api/admin/orders/**").hasRole("ADMIN")
-                        .requestMatchers("/api/admin/products/**").hasRole("ADMIN")
-                        .requestMatchers("/api/admin/users/**").hasRole("ADMIN")
-                        .requestMatchers("/api/admin/categories/**").hasRole("ADMIN")
-                        .requestMatchers("/api/admin/articles/**").hasRole("ADMIN")
-                        */
 
                         // --- Default ---
-                        .anyRequest().authenticated() // Tất cả các request còn lại chưa được khai báo ở trên đều yêu cầu đăng nhập
+                        .anyRequest().authenticated() // Bây giờ OPTIONS đã được xử lý trước khi đến đây
                 )
-                // Thêm JWT filter vào trước filter xử lý username/password mặc định
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
@@ -124,6 +112,7 @@ public class SecurityConfig {
     /**
      * Cấu hình HttpFirewall để cho phép một số ký tự đặc biệt trong URL nếu cần.
      * Mặc định StrictHttpFirewall khá nghiêm ngặt.
+     *
      * @return HttpFirewall đã cấu hình.
      */
     @Bean
