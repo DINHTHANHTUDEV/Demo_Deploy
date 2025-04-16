@@ -18,18 +18,19 @@ public interface UserRepository extends JpaRepository<User, Integer>, JpaSpecifi
 
     Boolean existsByUsername(String username);
 
-    // --- SỬA LẠI QUERY NÀY ---
+    // --- SỬA LẠI QUERY NÀY CHO ĐƠN GIẢN HƠN ---
     @Query("SELECT u FROM User u WHERE u.role = 'CUSTOMER' " +
-            // Chuyển cả cột và keyword về chữ thường, dùng LIKE
-            "AND (:keyword IS NULL OR lower(u.username) LIKE lower(concat('%', :keyword, '%')) OR lower(u.fullName) LIKE lower(concat('%', :keyword, '%'))) " +
-            "AND (:tier IS NULL OR u.tier = :tier) " + // Đảm bảo cột tier trong DB là VARCHAR/TEXT
+            // Bây giờ chỉ cần kiểm tra :keyword null và so sánh LIKE với nó
+            // :keyword bây giờ đã chứa '%' và là lowercase từ Service
+            "AND (:keyword IS NULL OR lower(u.username) LIKE :keyword OR lower(u.fullName) LIKE :keyword) " +
+            "AND (:tier IS NULL OR u.tier = :tier) " +
             "AND (:isActive IS NULL OR u.isActive = :isActive)")
     Page<User> findCustomers(
-            @Param("keyword") String keyword,
-            @Param("tier") String tier, // Đảm bảo truyền String
+            @Param("keyword") String keyword, // Tham số này giờ là pattern đã xử lý
+            @Param("tier") String tier,
             @Param("isActive") Boolean isActive,
             Pageable pageable
-    );
+    ); // Giữ nguyên tên phương thức và các tham số khác
 
     /**
      * Lấy chi tiết khách hàng bằng ID, fetch kèm địa chỉ và đơn hàng (nếu cần).

@@ -64,9 +64,24 @@ public class UserServiceImpl implements UserService {
     @Transactional(readOnly = true)
     public Page<AdminUserListDTO> getCustomerList(String keyword, String tier, Boolean isActive, Pageable pageable) {
         logger.info("Fetching customer list for admin. Keyword: '{}', Tier: {}, IsActive: {}, Pageable: {}", keyword, tier, isActive, pageable);
-        // Gọi phương thức repository đã tạo (sử dụng Specification hoặc query trực tiếp)
-        // Giả sử đã có findCustomers trong UserRepository
-        Page<User> userPage = userRepository.findCustomers(keyword, tier, isActive, pageable);
+
+        // *** BẮT ĐẦU THAY ĐỔI TỪ ĐÂY ***
+
+        // 1. Chuẩn bị pattern tìm kiếm (đã bao gồm % và lowercase)
+        String keywordPattern = null;
+        if (keyword != null && !keyword.trim().isEmpty()) { // Dùng trim() để loại bỏ khoảng trắng thừa
+            keywordPattern = "%" + keyword.toLowerCase().trim() + "%";
+            logger.debug("Prepared search pattern: {}", keywordPattern);
+        } else {
+            logger.debug("Keyword is null or blank, using null pattern.");
+        }
+
+        // 2. Gọi phương thức repository (có thể giữ nguyên tên nếu sửa query cũ,
+        //    hoặc đổi tên nếu tạo query mới - ở đây ta sẽ sửa query cũ)
+        //    Truyền keywordPattern đã chuẩn bị vào tham số đầu tiên.
+        Page<User> userPage = userRepository.findCustomers(keywordPattern, tier, isActive, pageable);
+
+        // *** KẾT THÚC THAY ĐỔI ***
         return userPage.map(this::mapToAdminUserListDTO); // Map sang DTO list
     }
 
