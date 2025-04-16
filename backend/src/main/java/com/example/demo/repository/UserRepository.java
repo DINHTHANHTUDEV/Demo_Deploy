@@ -17,30 +17,18 @@ public interface UserRepository extends JpaRepository<User, Integer>, JpaSpecifi
     Optional<User> findByUsername(String username);
 
     Boolean existsByUsername(String username);
-    // --- PHƯƠNG THỨC MỚI CHO ADMIN ---
 
-    /**
-     * Tìm kiếm và phân trang danh sách khách hàng (role='CUSTOMER').
-     * Hỗ trợ tìm kiếm theo username hoặc fullName (không phân biệt hoa thường).
-     * Hỗ trợ lọc theo tier và isActive.
-     *
-     * @param keyword  Từ khóa tìm kiếm (có thể null hoặc rỗng)
-     * @param tier     Bậc khách hàng để lọc (có thể null)
-     * @param isActive Trạng thái hoạt động để lọc (có thể null)
-     * @param pageable Thông tin phân trang và sắp xếp
-     * @return Trang danh sách khách hàng
-     */
     // --- SỬA LẠI QUERY NÀY ---
     @Query("SELECT u FROM User u WHERE u.role = 'CUSTOMER' " +
-            "AND (:keyword IS NULL OR u.username ILIKE concat('%', :keyword, '%') OR u.fullName ILIKE concat('%', :keyword, '%')) " + // <<< THAY BẰNG ILIKE
-            "AND (:tier IS NULL OR u.tier = :tier) " +
+            // Chuyển cả cột và keyword về chữ thường, dùng LIKE
+            "AND (:keyword IS NULL OR lower(u.username) LIKE lower(concat('%', :keyword, '%')) OR lower(u.fullName) LIKE lower(concat('%', :keyword, '%'))) " +
+            "AND (:tier IS NULL OR u.tier = :tier) " + // Đảm bảo cột tier trong DB là VARCHAR/TEXT
             "AND (:isActive IS NULL OR u.isActive = :isActive)")
     Page<User> findCustomers(
             @Param("keyword") String keyword,
-            @Param("tier") String tier,
+            @Param("tier") String tier, // Đảm bảo truyền String
             @Param("isActive") Boolean isActive,
             Pageable pageable
-
     );
 
     /**
