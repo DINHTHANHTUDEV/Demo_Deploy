@@ -3,25 +3,25 @@ import {createRouter, createWebHistory} from 'vue-router';
 import {useAuthStore} from '@/store/auth';
 
 // Import Views (Người dùng & Chung)
-import HomeView from '../views/public/HomeView.vue';
-import ProductListView from '../views/public/ProductListView.vue';
-import ProductDetailView from '../views/public/ProductDetailView.vue';
-import ContactView from '../views/public/ContactView.vue';
-import LoginView from '../views/auth/LoginView.vue';
-import RegisterView from '../views/auth/RegisterView.vue';
-import ArticleListView from '../views/public/ArticleListView.vue';
-import ArticleDetailView from '../views/public/ArticleDetailView.vue';
-import CreateArticleView from '../views/user/CreateArticleView.vue';
-import ShoppingCartView from '../views/public/ShoppingCartView.vue';
-import CheckoutView from '../views/public/CheckoutView.vue';
-import OrderSuccessView from '../views/public/OrderSuccessView.vue';
+import HomeView from '@/views/public/HomeView.vue';
+import ProductListView from '@/views/public/ProductListView.vue';
+import ProductDetailView from '@/views/public/ProductDetailView.vue';
+import ContactView from '@/views/public/ContactView.vue';
+import LoginView from '@/views/auth/LoginView.vue';
+import RegisterView from '@/views/auth/RegisterView.vue';
+import ArticleListView from '@/views/public/ArticleListView.vue';
+import ArticleDetailView from '@/views/public/ArticleDetailView.vue';
+import CreateArticleView from '@/views/user/CreateArticleView.vue';
+import ShoppingCartView from '@/views/public/ShoppingCartView.vue';
+import CheckoutView from '@/views/public/CheckoutView.vue';
+import OrderSuccessView from '@/views/public/OrderSuccessView.vue';
 import NotFoundView from '../views/public/NotFoundView.vue';
 import UserProfileView from "@/views/user/UserProfileView.vue";
-import UserOrderDetailView from '../views/user/UserOrderDetailView.vue';
-import OrderHistoryView from '../views/user/OrderHistoryView.vue';
+import UserOrderDetailView from '@/views/user/UserOrderDetailView.vue';
+import OrderHistoryView from '@/views/user/OrderHistoryView.vue';
 // <<< IMPORT VIEWS BÀI VIẾT MỚI >>>
-import AdminArticleListView from '../views/admin/AdminArticleListView.vue';
-import AdminArticleFormView from '../views/admin/AdminArticleFormView.vue';
+import AdminArticleListView from '@/views/admin/AdminArticleListView.vue';
+import AdminArticleFormView from '@/views/admin/AdminArticleFormView.vue';
 
 // Import Admin Views
 import AdminDashboardView from '../views/admin/AdminDashboardView.vue';
@@ -34,9 +34,9 @@ import AdminUserDetailView from '../views/admin/AdminUserDetailView.vue';
 import AdminShippingMethodListView from '../views/admin/AdminShippingMethodListView.vue';
 import AdminShippingMethodFormView from '../views/admin/AdminShippingMethodFormView.vue';
 import AdminPromotionListView from '../views/admin/AdminPromotionListView.vue'; // Import view thật
-import AdminPromotionFormView from '../views/admin/AdminPromotionFormView.vue'; // Import view thật
+import AdminPromotionFormView from '@/views/admin/AdminPromotionFormView.vue'; // Import view thật
 // Import Layouts
-import AdminLayout from '../components/layout/AdminLayout.vue';
+import AdminLayout from '@/components/layout/AdminLayout.vue';
 
 const routes = [
   // --- Các Route Công khai (Public User Routes) ---
