@@ -24,16 +24,16 @@ import AdminArticleListView from '@/views/admin/AdminArticleListView.vue';
 import AdminArticleFormView from '@/views/admin/AdminArticleFormView.vue';
 
 // Import Admin Views
-import AdminDashboardView from '../views/admin/adminDashboardView.vue';
-import AdminOrderListView from '../views/admin/AdminOrderListView.vue';
-import AdminOrderDetailView from '../views/admin/AdminOrderDetailView.vue';
-import AdminProductListView from '../views/admin/AdminProductListView.vue';
-import AdminProductFormView from '../views/admin/AdminProductFormView.vue';
-import AdminUserListView from '../views/admin/AdminUserListView.vue';
-import AdminUserDetailView from '../views/admin/AdminUserDetailView.vue';
-import AdminShippingMethodListView from '../views/admin/AdminShippingMethodListView.vue';
-import AdminShippingMethodFormView from '../views/admin/AdminShippingMethodFormView.vue';
-import AdminPromotionListView from '../views/admin/AdminPromotionListView.vue'; // Import view thật
+import AdminDashboardView from '@/views/admin/AdminDashboardView.vue';
+import AdminOrderListView from '@/views/admin/AdminOrderListView.vue';
+import AdminOrderDetailView from '@/views/admin/AdminOrderDetailView.vue';
+import AdminProductListView from '@/views/admin/AdminProductListView.vue';
+import AdminProductFormView from '@/views/admin/AdminProductFormView.vue';
+import AdminUserListView from '@/views/admin/AdminUserListView.vue';
+import AdminUserDetailView from '@/views/admin/AdminUserDetailView.vue';
+import AdminShippingMethodListView from '@/views/admin/AdminShippingMethodListView.vue';
+import AdminShippingMethodFormView from '@/views/admin/AdminShippingMethodFormView.vue';
+import AdminPromotionListView from '@/views/admin/AdminPromotionListView.vue'; // Import view thật
 import AdminPromotionFormView from '@/views/admin/AdminPromotionFormView.vue'; // Import view thật
 // Import Layouts
 import AdminLayout from '@/components/layout/AdminLayout.vue';
