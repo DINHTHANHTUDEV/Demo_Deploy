@@ -18,7 +18,7 @@ public class CorsConfig {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/**")
+                registry.addMapping("/api/**") // Chỉ áp dụng cho các đường dẫn bắt đầu bằng /api/
 //                        .allowedOrigins("http://localhost:5174","http://localhost:5173")
                         // .allowedOrigins("*") // Hoặc cho phép tất cả (không an toàn cho production)
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH") // Các phương thức HTTP cho phép
