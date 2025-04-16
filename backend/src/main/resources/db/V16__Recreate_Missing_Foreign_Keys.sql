@@ -1,0 +1,119 @@
+-- PRINT 'Attempting to recreate potentially missing foreign keys...';
+--
+-- -- From V1
+-- IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_ORDERITEMS_ON_ORDER' AND parent_object_id = OBJECT_ID('dbo.OrderItems'))
+--     BEGIN
+--         PRINT 'Recreating FK_ORDERITEMS_ON_ORDER...';
+--         ALTER TABLE dbo.Order_Items ADD CONSTRAINT FK_ORDERITEMS_ON_ORDER FOREIGN KEY (order_id) REFERENCES dbo.Orders (id);
+--     END
+-- ELSE PRINT 'FK_ORDERITEMS_ON_ORDER already exists.';
+--
+-- IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_ORDERITEMS_ON_PRODUCT' AND parent_object_id = OBJECT_ID('dbo.OrderItems'))
+--     BEGIN
+--         PRINT 'Recreating FK_ORDERITEMS_ON_PRODUCT...';
+--         ALTER TABLE dbo.Order_Items ADD CONSTRAINT FK_ORDERITEMS_ON_PRODUCT FOREIGN KEY (product_id) REFERENCES dbo.Products (id);
+--     END
+-- ELSE PRINT 'FK_ORDERITEMS_ON_PRODUCT already exists.';
+--
+-- IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_PRODUCTS_ON_CATEGORY' AND parent_object_id = OBJECT_ID('dbo.Products'))
+--     BEGIN
+--         PRINT 'Recreating FK_PRODUCTS_ON_CATEGORY...';
+--         ALTER TABLE dbo.Products ADD CONSTRAINT FK_PRODUCTS_ON_CATEGORY FOREIGN KEY (category_id) REFERENCES dbo.Categories (id);
+--     END
+-- ELSE PRINT 'FK_PRODUCTS_ON_CATEGORY already exists.';
+--
+-- -- From V3
+-- IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_ProductReviews_Product' AND parent_object_id = OBJECT_ID('dbo.ProductReviews'))
+--     BEGIN
+--         PRINT 'Recreating FK_ProductReviews_Product...';
+--         ALTER TABLE dbo.ProductReviews ADD CONSTRAINT FK_ProductReviews_Product FOREIGN KEY (product_id) REFERENCES dbo.Products(id) ON DELETE CASCADE;
+--     END
+-- ELSE PRINT 'FK_ProductReviews_Product already exists.';
+--
+-- IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_ProductReviews_User' AND parent_object_id = OBJECT_ID('dbo.ProductReviews'))
+--     BEGIN
+--         PRINT 'Recreating FK_ProductReviews_User...';
+--         ALTER TABLE dbo.ProductReviews ADD CONSTRAINT FK_ProductReviews_User FOREIGN KEY (user_id) REFERENCES dbo.Users(id) ON DELETE CASCADE;
+--     END
+-- ELSE PRINT 'FK_ProductReviews_User already exists.';
+--
+-- -- From V4
+-- IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_Articles_User' AND parent_object_id = OBJECT_ID('dbo.Articles'))
+--     BEGIN
+--         PRINT 'Recreating FK_Articles_User...';
+--         ALTER TABLE dbo.Articles ADD CONSTRAINT FK_Articles_User FOREIGN KEY (user_id) REFERENCES dbo.Users(id) ON DELETE CASCADE;
+--     END
+-- ELSE PRINT 'FK_Articles_User already exists.';
+--
+-- -- From V6
+-- IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_Orders_Promotion' AND parent_object_id = OBJECT_ID('dbo.Orders'))
+--     BEGIN
+--         PRINT 'Recreating FK_Orders_Promotion...';
+--         ALTER TABLE dbo.Orders ADD CONSTRAINT FK_Orders_Promotion FOREIGN KEY(promotion_id) REFERENCES dbo.Promotions (id) ON DELETE SET NULL;
+--     END
+-- ELSE PRINT 'FK_Orders_Promotion already exists.';
+--
+-- -- From V7
+-- IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_Addresses_User' AND parent_object_id = OBJECT_ID('dbo.Addresses'))
+--     BEGIN
+--         PRINT 'Recreating FK_Addresses_User...';
+--         ALTER TABLE dbo.Addresses ADD CONSTRAINT FK_Addresses_User FOREIGN KEY (user_id) REFERENCES dbo.Users(id) ON DELETE CASCADE;
+--     END
+-- ELSE PRINT 'FK_Addresses_User already exists.';
+--
+-- -- From V8
+-- IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_Orders_User' AND parent_object_id = OBJECT_ID('dbo.Orders'))
+--     BEGIN
+--         PRINT 'Recreating FK_Orders_User...';
+--         ALTER TABLE dbo.Orders ADD CONSTRAINT FK_Orders_User FOREIGN KEY(user_id) REFERENCES dbo.Users (id) ON DELETE SET NULL;
+--     END
+-- ELSE PRINT 'FK_Orders_User already exists.';
+--
+-- IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_Orders_ShippingAddress' AND parent_object_id = OBJECT_ID('dbo.Orders'))
+--     BEGIN
+--         PRINT 'Recreating FK_Orders_ShippingAddress...';
+--         ALTER TABLE dbo.Orders ADD CONSTRAINT FK_Orders_ShippingAddress FOREIGN KEY(shipping_address_id) REFERENCES dbo.Addresses (id) ON DELETE NO ACTION;
+--     END
+-- ELSE PRINT 'FK_Orders_ShippingAddress already exists.';
+-- -- Tương tự cho billing_address_id nếu có
+--
+-- -- From V10
+-- IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_Orders_ShippingMethod' AND parent_object_id = OBJECT_ID('dbo.Orders'))
+--     BEGIN
+--         PRINT 'Recreating FK_Orders_ShippingMethod...';
+--         ALTER TABLE dbo.Orders ADD CONSTRAINT FK_Orders_ShippingMethod FOREIGN KEY(shipping_method_id) REFERENCES dbo.ShippingMethods (id) ON DELETE SET NULL;
+--     END
+-- ELSE PRINT 'FK_Orders_ShippingMethod already exists.';
+--
+-- -- From V12
+-- IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_PaymentTransactions_Order' AND parent_object_id = OBJECT_ID('dbo.PaymentTransactions'))
+--     BEGIN
+--         PRINT 'Recreating FK_PaymentTransactions_Order...';
+--         ALTER TABLE dbo.PaymentTransactions ADD CONSTRAINT FK_PaymentTransactions_Order FOREIGN KEY (order_id) REFERENCES dbo.Orders(id) ON DELETE CASCADE;
+--     END
+-- ELSE PRINT 'FK_PaymentTransactions_Order already exists.';
+--
+-- -- From V13
+-- IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_Carts_User' AND parent_object_id = OBJECT_ID('dbo.Carts'))
+--     BEGIN
+--         PRINT 'Recreating FK_Carts_User...';
+--         ALTER TABLE dbo.Carts ADD CONSTRAINT FK_Carts_User FOREIGN KEY (user_id) REFERENCES dbo.Users(id) ON DELETE CASCADE;
+--     END
+-- ELSE PRINT 'FK_Carts_User already exists.';
+--
+-- IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_CartItems_Cart' AND parent_object_id = OBJECT_ID('dbo.CartItems'))
+--     BEGIN
+--         PRINT 'Recreating FK_CartItems_Cart...';
+--         ALTER TABLE dbo.CartItems ADD CONSTRAINT FK_CartItems_Cart FOREIGN KEY (cart_id) REFERENCES dbo.Carts(id) ON DELETE CASCADE;
+--     END
+-- ELSE PRINT 'FK_CartItems_Cart already exists.';
+--
+-- IF NOT EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_CartItems_Product' AND parent_object_id = OBJECT_ID('dbo.CartItems'))
+--     BEGIN
+--         PRINT 'Recreating FK_CartItems_Product...';
+--         ALTER TABLE dbo.CartItems ADD CONSTRAINT FK_CartItems_Product FOREIGN KEY (product_id) REFERENCES dbo.Products(id) ON DELETE CASCADE;
+--     END
+-- ELSE PRINT 'FK_CartItems_Product already exists.';
+--
+-- PRINT 'Finished attempting to recreate foreign keys.';
+-- GO
