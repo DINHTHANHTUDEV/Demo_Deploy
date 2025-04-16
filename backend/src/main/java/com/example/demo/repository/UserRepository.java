@@ -15,20 +15,24 @@ import java.util.Optional;
 @Repository
 public interface UserRepository extends JpaRepository<User, Integer>, JpaSpecificationExecutor<User> { // <<< THÊM JpaSpecificationExecutor
     Optional<User> findByUsername(String username);
+
     Boolean existsByUsername(String username);
     // --- PHƯƠNG THỨC MỚI CHO ADMIN ---
+
     /**
      * Tìm kiếm và phân trang danh sách khách hàng (role='CUSTOMER').
      * Hỗ trợ tìm kiếm theo username hoặc fullName (không phân biệt hoa thường).
      * Hỗ trợ lọc theo tier và isActive.
-     * @param keyword Từ khóa tìm kiếm (có thể null hoặc rỗng)
-     * @param tier Bậc khách hàng để lọc (có thể null)
+     *
+     * @param keyword  Từ khóa tìm kiếm (có thể null hoặc rỗng)
+     * @param tier     Bậc khách hàng để lọc (có thể null)
      * @param isActive Trạng thái hoạt động để lọc (có thể null)
      * @param pageable Thông tin phân trang và sắp xếp
      * @return Trang danh sách khách hàng
      */
+    // --- SỬA LẠI QUERY NÀY ---
     @Query("SELECT u FROM User u WHERE u.role = 'CUSTOMER' " +
-            "AND (:keyword IS NULL OR LOWER(u.username) LIKE LOWER(concat('%', :keyword, '%')) OR LOWER(u.fullName) LIKE LOWER(concat('%', :keyword, '%'))) " +
+            "AND (:keyword IS NULL OR u.username ILIKE concat('%', :keyword, '%') OR u.fullName ILIKE concat('%', :keyword, '%')) " + // <<< THAY BẰNG ILIKE
             "AND (:tier IS NULL OR u.tier = :tier) " +
             "AND (:isActive IS NULL OR u.isActive = :isActive)")
     Page<User> findCustomers(
@@ -36,11 +40,13 @@ public interface UserRepository extends JpaRepository<User, Integer>, JpaSpecifi
             @Param("tier") String tier,
             @Param("isActive") Boolean isActive,
             Pageable pageable
+
     );
 
     /**
      * Lấy chi tiết khách hàng bằng ID, fetch kèm địa chỉ và đơn hàng (nếu cần).
      * Sử dụng @EntityGraph để tránh N+1 query.
+     *
      * @param userId ID của khách hàng
      * @return Optional<User>
      */

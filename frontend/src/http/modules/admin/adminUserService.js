@@ -1,8 +1,8 @@
-// src/http/adminUserService.js
-import apiClient from "@/http/axios.js"; // <<< Chỉ có MỘT dòng import này ở đầu
+
+import apiClient from "@/http/axios.js";
 
 /**
- * Lấy danh sách khách hàng cho admin (phân trang, lọc, sắp xếp).
+ *
  * @param {object} params { page, size, sort, keyword?, tier?, isActive? }
  * @returns Promise<Page<AdminUserListDTO>>
  */
@@ -33,7 +33,7 @@ export const updateAdminCustomerTier = (userId, newTier) => {
 };
 
 /**
- * Cập nhật trạng thái hoạt động (khóa/mở khóa) của khách hàng.
+ *
  * @param {number} userId ID khách hàng.
  * @param {boolean} isActive Trạng thái mới (true: active, false: inactive).
  * @returns Promise<AdminUserListDTO>
