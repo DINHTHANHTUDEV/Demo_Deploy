@@ -24,7 +24,7 @@ import AdminArticleListView from '@/views/admin/AdminArticleListView.vue';
 import AdminArticleFormView from '@/views/admin/AdminArticleFormView.vue';
 
 // Import Admin Views
-import AdminDashboardView from '../views/admin/AdminDashboardView.vue';
+import AdminDashboardView from '../views/admin/adminDashboardView.vue';
 import AdminOrderListView from '../views/admin/AdminOrderListView.vue';
 import AdminOrderDetailView from '../views/admin/AdminOrderDetailView.vue';
 import AdminProductListView from '../views/admin/AdminProductListView.vue';
