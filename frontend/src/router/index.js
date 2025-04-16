@@ -15,7 +15,7 @@ import CreateArticleView from '@/views/user/CreateArticleView.vue';
 import ShoppingCartView from '@/views/public/ShoppingCartView.vue';
 import CheckoutView from '@/views/public/CheckoutView.vue';
 import OrderSuccessView from '@/views/public/OrderSuccessView.vue';
-import NotFoundView from '../views/public/NotFoundView.vue';
+import NotFoundView from '@/views/public/NotFoundView.vue';
 import UserProfileView from "@/views/user/UserProfileView.vue";
 import UserOrderDetailView from '@/views/user/UserOrderDetailView.vue';
 import OrderHistoryView from '@/views/user/OrderHistoryView.vue';
