@@ -488,6 +488,7 @@ onMounted(() => {
 }
 
 .display-6 {
-  font-weight: 300; /* Làm số mảnh hơn chút */
+  font-weight: 299; /* Làm số mảnh hơn chút */
 }
+
 </style>
