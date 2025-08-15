@@ -9,10 +9,10 @@ import java.util.Optional;
 
 @Repository
 public interface AddressRepository extends JpaRepository<Address, Long> {
-    // Lấy tất cả địa chỉ của một user
+    
     List<Address> findByUserId(Integer userId);
 
-    // Lấy địa chỉ mặc định (giao hàng hoặc thanh toán)
+    
     Optional<Address> findByUserIdAndIsDefaultShippingTrue(Integer userId);
     Optional<Address> findByUserIdAndIsDefaultBillingTrue(Integer userId);
 }

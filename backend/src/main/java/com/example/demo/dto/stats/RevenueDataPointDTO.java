@@ -11,6 +11,6 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 public class RevenueDataPointDTO {
-    private LocalDate date;     // Ngày
-    private BigDecimal revenue; // Doanh thu ngày đó
+    private LocalDate date;     
+    private BigDecimal revenue; 
 }

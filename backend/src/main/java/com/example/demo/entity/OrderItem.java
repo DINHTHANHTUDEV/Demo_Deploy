@@ -6,26 +6,26 @@ import lombok.Setter;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "order_items") // Đổi tên bảng
+@Table(name = "order_items") 
 @Getter
 @Setter
 public class OrderItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id; // Integer cho SERIAL
+    private Integer id; 
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "order_id", nullable = false) // Tên cột đã đúng
+    @JoinColumn(name = "order_id", nullable = false) 
     private Order order;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "product_id") // Tên cột đã đúng
+    @JoinColumn(name = "product_id") 
     private Product product;
 
-    @Column(name = "quantity", nullable = false) // Tên cột đã đúng
+    @Column(name = "quantity", nullable = false) 
     private Integer quantity;
 
-    @Column(name = "price_at_purchase", nullable = false, precision = 18, scale = 2) // Tên cột đã đúng
+    @Column(name = "price_at_purchase", nullable = false, precision = 18, scale = 2) 
     private BigDecimal priceAtPurchase;
 }

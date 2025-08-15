@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "payment_transactions", indexes = { // Đổi tên bảng và tên index
+@Table(name = "payment_transactions", indexes = { 
         @Index(name = "idx_paymenttransactions_orderid", columnList = "order_id"),
         @Index(name = "idx_paymenttransactions_gatewayid", columnList = "gateway_transaction_id")
 })
@@ -18,32 +18,32 @@ public class PaymentTransaction {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id; // Long cho BIGSERIAL
+    private Long id; 
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "order_id", nullable = false) // Tên cột đã đúng
+    @JoinColumn(name = "order_id", nullable = false) 
     private Order order;
 
-    @Column(name = "gateway_transaction_id", length = 255) // Tên cột đã đúng
+    @Column(name = "gateway_transaction_id", length = 255) 
     private String gatewayTransactionId;
 
-    @Column(name = "payment_gateway", nullable = false, length = 50) // Tên cột đã đúng
+    @Column(name = "payment_gateway", nullable = false, length = 50) 
     private String paymentGateway;
 
-    @Column(name = "amount", nullable = false, precision = 18, scale = 2) // Tên cột đã đúng
+    @Column(name = "amount", nullable = false, precision = 18, scale = 2) 
     private BigDecimal amount;
 
-    @Column(name = "status", nullable = false, length = 50) // Tên cột đã đúng
+    @Column(name = "status", nullable = false, length = 50) 
     private String status;
 
-    @Column(name = "transaction_time", nullable = false) // Tên cột đã đúng
-    private LocalDateTime transactionTime; // LocalDateTime cho TIMESTAMP
+    @Column(name = "transaction_time", nullable = false) 
+    private LocalDateTime transactionTime; 
 
 
-    @Column(name = "raw_response",columnDefinition = "TEXT") // Bỏ columnDefinition, tên cột đã đúng
+    @Column(name = "raw_response",columnDefinition = "TEXT") 
     private String rawResponse;
 
-    @Column(name = "created_at", nullable = false, updatable = false) // Tên cột đã đúng
+    @Column(name = "created_at", nullable = false, updatable = false) 
     @CreationTimestamp
-    private LocalDateTime createdAt; // LocalDateTime cho TIMESTAMP
+    private LocalDateTime createdAt; 
 }

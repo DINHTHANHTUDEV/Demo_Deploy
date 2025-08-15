@@ -1,6 +1,6 @@
 package com.example.demo.dto.shipping;
 
-import jakarta.validation.constraints.*; // Thêm validation
+import jakarta.validation.constraints.*; 
 import lombok.Data;
 import java.math.BigDecimal;
 
@@ -25,17 +25,17 @@ public class ShippingMethodDTO {
     @Min(value = 0, message = "Số ngày dự kiến không được âm")
     private Integer estimatedDaysMax;
 
-    private String estimatedDelivery; // Trường này chỉ dùng để hiển thị, không cần gửi lên
+    private String estimatedDelivery; 
 
     @NotNull(message = "Trạng thái hoạt động là bắt buộc")
-    private Boolean isActive = true; // Thêm trường này cho admin
+    private Boolean isActive = true; 
 
-    // Custom validation: max days >= min days (nếu cả 2 đều có)
+    
     @AssertTrue(message = "Số ngày tối đa phải lớn hơn hoặc bằng số ngày tối thiểu")
     public boolean isMaxDaysValid() {
         if (estimatedDaysMin != null && estimatedDaysMax != null) {
             return estimatedDaysMax >= estimatedDaysMin;
         }
-        return true; // Hợp lệ nếu một trong hai hoặc cả hai là null
+        return true; 
     }
 }

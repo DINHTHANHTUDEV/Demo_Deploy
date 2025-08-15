@@ -1,4 +1,4 @@
-// src/main/java/com/example/demo/dto/OrderItemSummaryDTO.java
+
 package com.example.demo.dto.order;
 
 import lombok.AllArgsConstructor;
@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 public class OrderItemSummaryDTO {
     private Integer productId;
     private String productName;
-    private String productImageUrl; // Thêm ảnh để hiển thị
+    private String productImageUrl; 
     private Integer quantity;
-    private BigDecimal priceAtPurchase; // Giá tại thời điểm mua
+    private BigDecimal priceAtPurchase; 
 }

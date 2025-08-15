@@ -8,10 +8,10 @@ public class ArticleSummaryDTO {
     private Long id;
     private String title;
     private String slug;
-    private String excerpt; // Tóm tắt
-    private String featuredImageUrl; // Ảnh đại diện
-    private String authorUsername; // Tên người đăng
-    private LocalDateTime publishedAt; // Ngày đăng (nếu đã publish)
-    private LocalDateTime createdAt; // Hoặc ngày tạo
-    private boolean IsPublished; // Trạng thái đã publish hay chưa
+    private String excerpt; 
+    private String featuredImageUrl; 
+    private String authorUsername; 
+    private LocalDateTime publishedAt; 
+    private LocalDateTime createdAt; 
+    private boolean IsPublished; 
 }

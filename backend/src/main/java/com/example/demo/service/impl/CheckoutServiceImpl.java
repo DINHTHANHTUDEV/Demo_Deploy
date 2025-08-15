@@ -1,5 +1,5 @@
-// src/main/java/com/example/demo/service/impl/CheckoutServiceImpl.java
-package com.example.demo.service.impl; // **Lưu ý: Thường đặt impl vào package con "impl"**
+
+package com.example.demo.service.impl; 
 
 import com.example.demo.dto.checkout.CheckoutInfoDTO;
 import com.example.demo.dto.checkout.PlaceOrderRequestDTO;
@@ -10,9 +10,9 @@ import com.example.demo.entity.*;
 import com.example.demo.exception.BadRequestException;
 import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.*;
-import com.example.demo.service.CartService;       // Import Interface
-import com.example.demo.service.CheckoutService;   // Import Interface
-import com.example.demo.service.PromotionService; // Import Interface (nếu đã tách)
+import com.example.demo.service.CartService;       
+import com.example.demo.service.CheckoutService;   
+import com.example.demo.service.PromotionService; 
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -31,14 +31,14 @@ import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-@Service // Annotation @Service chuyển sang đây
+@Service 
 @RequiredArgsConstructor
-public class CheckoutServiceImpl implements CheckoutService { // Implement interface
+public class CheckoutServiceImpl implements CheckoutService { 
 
-    private static final Logger logger = LoggerFactory.getLogger(CheckoutServiceImpl.class); // Logger dùng tên class Impl
+    private static final Logger logger = LoggerFactory.getLogger(CheckoutServiceImpl.class); 
     private static final String CART_SESSION_HEADER = "X-Cart-Session-Id";
 
-    // --- Dependencies --- (Giữ nguyên)
+    
     private final CartService cartService;
     private final PromotionService promotionService;
     private final ProductRepository productRepository;
@@ -48,9 +48,7 @@ public class CheckoutServiceImpl implements CheckoutService { // Implement inter
     private final ShippingMethodRepository shippingMethodRepository;
     private final PromotionRepository promotionRepository;
 
-    /**
-     * Lớp nội bộ để giữ thông tin khuyến mãi (Giữ trong Impl)
-     */
+    
     @RequiredArgsConstructor
     @Getter
     private static class AppliedPromotionInfo {
@@ -58,9 +56,9 @@ public class CheckoutServiceImpl implements CheckoutService { // Implement inter
         private final Promotion promotionEntity;
     }
 
-    // --- Public Methods from Interface ---
+    
 
-    @Override // Thêm @Override
+    @Override 
     @Transactional(readOnly = true)
     public CheckoutInfoDTO getCheckoutInfo(String username) {
         logger.info("Fetching checkout info for user: {}", username);
@@ -68,54 +66,54 @@ public class CheckoutServiceImpl implements CheckoutService { // Implement inter
 
         CheckoutInfoDTO info = new CheckoutInfoDTO();
 
-        // Lấy địa chỉ đã lưu
+        
         List<Address> addresses = addressRepository.findByUserId(user.getId());
         info.setSavedAddresses(addresses.stream().map(this::mapToAddressDTO).collect(Collectors.toList()));
 
-        // Tìm địa chỉ mặc định
+        
         info.setDefaultShippingAddress(addresses.stream()
                 .filter(a -> a.getIsDefaultShipping() != null && a.getIsDefaultShipping())
                 .findFirst()
                 .map(this::mapToAddressDTO)
                 .orElse(null));
 
-        // Lấy PTVC khả dụng
+        
         List<ShippingMethod> shippingMethods = shippingMethodRepository.findByIsActiveTrue();
         info.setAvailableShippingMethods(shippingMethods.stream().map(this::mapToShippingMethodDTO).collect(Collectors.toList()));
 
         return info;
     }
 
-    @Override // Thêm @Override
-    @Transactional // Giữ nguyên @Transactional ở đây
+    @Override 
+    @Transactional 
     public OrderSummaryDTO placeOrder(PlaceOrderRequestDTO request, String username) {
         String cartSessionId = getCartSessionIdFromRequest();
         logger.info("Placing order. User: '{}', Session: '{}', Request: {}", username, cartSessionId, request);
 
-        // 1. Lấy User hoặc kiểm tra thông tin Guest
+        
         User user = (username != null) ? findUserByUsernameOrThrow(username) : null;
         validateGuestInfo(request, user);
 
-        // 2. Lấy giỏ hàng THỰC TẾ từ CartService
+        
         Cart cart = cartService.getOrCreateCart(username, cartSessionId);
         if (cart.getCartItems() == null || cart.getCartItems().isEmpty()) {
             throw new BadRequestException("Giỏ hàng của bạn đang trống.");
         }
 
-        // 3. Fetch và kiểm tra Products trong giỏ hàng
+        
         Map<Integer, Product> productMap = validateCartItemsAndGetProductMap(cart);
 
-        // 4. Lấy và kiểm tra Shipping Method
+        
         ShippingMethod shippingMethod = shippingMethodRepository.findById(request.getShippingMethodId())
                 .filter(sm -> sm.getIsActive() != null && sm.getIsActive())
                 .orElseThrow(() -> new ResourceNotFoundException("Active Shipping Method", "id", request.getShippingMethodId()));
         BigDecimal shippingCost = shippingMethod.getBaseCost();
 
-        // 5. Tính Subtotal từ CartService
+        
         BigDecimal subtotal = cartService.calculateSubtotalForCart(username, cartSessionId);
         logger.debug("Calculated subtotal: {}", subtotal);
 
-        // 6. Xác thực và áp dụng Khuyến mãi
+        
         AppliedPromotionInfo promotionInfo = applyPromotionDuringCheckout(
                 request.getAppliedPromotionCode(),
                 subtotal,
@@ -126,11 +124,11 @@ public class CheckoutServiceImpl implements CheckoutService { // Implement inter
                 promotionInfo.getPromotionEntity() != null ? promotionInfo.getPromotionEntity().getId() : "null"
         );
 
-        // 7. Tính Tổng tiền cuối cùng
+        
         BigDecimal finalAmount = calculateFinalAmount(subtotal, shippingCost, promotionInfo.getDiscountAmount());
         logger.debug("Calculated final amount: {}", finalAmount);
 
-        // 8. Tạo Order Entity
+        
         Order order = new Order();
         order.setUser(user);
         order.setTotalAmount(finalAmount);
@@ -142,33 +140,33 @@ public class CheckoutServiceImpl implements CheckoutService { // Implement inter
         order.setDiscountAmount(promotionInfo.getDiscountAmount());
         order.setPromotion(promotionInfo.getPromotionEntity());
 
-        // 9. Xử lý và Sao chép Địa chỉ vào Order
+        
         populateOrderAddress(order, request, user);
         if (user == null && request.getShippingAddressInput() != null) {
             order.setGuestEmail(request.getShippingAddressInput().getRecipientEmail());
         }
 
-        // 10. Tạo OrderItems và Cập nhật Stock
+        
         Set<OrderItem> orderItemsSet = createOrderItemsAndUpdateStock(order, cart, productMap);
         order.setOrderItems(orderItemsSet);
 
-        // 11. Lưu Order vào Database
+        
         Order savedOrder = orderRepository.save(order);
         logger.info("Order placed successfully with ID: {}", savedOrder.getId());
 
-        // 12. Ghi nhận sử dụng Khuyến mãi
+        
         if (promotionInfo.getPromotionEntity() != null) {
             promotionService.recordPromotionUsage(promotionInfo.getPromotionEntity().getId());
         }
 
-        // 13. Xóa Giỏ hàng
+        
         cartService.clearCart(username, cartSessionId);
         logger.info("Cart cleared for user: '{}', session: '{}'", username, cartSessionId);
 
-        // 14. (Tùy chọn) Tạo URL thanh toán online
-        String paymentUrl = null; // TODO
+        
+        String paymentUrl = null; 
 
-        // 15. Trả về Order Summary
+        
         return OrderSummaryDTO.builder()
                 .orderId(savedOrder.getId())
                 .orderStatus(savedOrder.getStatus())
@@ -180,7 +178,7 @@ public class CheckoutServiceImpl implements CheckoutService { // Implement inter
                 .build();
     }
 
-    // --- Helper Methods --- (Giữ nguyên tất cả các phương thức private)
+    
 
     private User findUserByUsernameOrThrow(String username) {
         return userRepository.findByUsername(username)
@@ -188,14 +186,14 @@ public class CheckoutServiceImpl implements CheckoutService { // Implement inter
     }
 
     private void validateGuestInfo(PlaceOrderRequestDTO request, User user) {
-        if (user == null) { // Chỉ kiểm tra cho guest
+        if (user == null) { 
             if (request.getShippingAddressInput() == null) {
                 throw new BadRequestException("Vui lòng nhập thông tin địa chỉ giao hàng.");
             }
             if (request.getShippingAddressInput().getRecipientEmail() == null || request.getShippingAddressInput().getRecipientEmail().isBlank()) {
                 throw new BadRequestException("Vui lòng nhập email người nhận khi đặt hàng với tư cách khách.");
             }
-            // Thêm kiểm tra các trường bắt buộc khác của địa chỉ guest
+            
             if (request.getShippingAddressInput().getRecipientName() == null || request.getShippingAddressInput().getRecipientName().isBlank()) throw new BadRequestException("Vui lòng nhập tên người nhận.");
             if (request.getShippingAddressInput().getRecipientPhone() == null || request.getShippingAddressInput().getRecipientPhone().isBlank()) throw new BadRequestException("Vui lòng nhập số điện thoại người nhận.");
             if (request.getShippingAddressInput().getStreetAddress() == null || request.getShippingAddressInput().getStreetAddress().isBlank()) throw new BadRequestException("Vui lòng nhập địa chỉ cụ thể.");
@@ -315,7 +313,7 @@ public class CheckoutServiceImpl implements CheckoutService { // Implement inter
             order.setShippingWard(input.getWard());
             order.setShippingDistrict(input.getDistrict());
             order.setShippingCity(input.getCity());
-            // TODO (Optional): Save new address logic
+            
 
         } else {
             throw new BadRequestException("Thiếu thông tin địa chỉ giao hàng.");

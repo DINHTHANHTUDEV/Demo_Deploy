@@ -1,4 +1,4 @@
-// src/main/java/com/example/demo/controller/AdminArticleController.java
+
 package com.example.demo.controller.admin;
 
 import com.example.demo.dto.article.ArticleCreateUpdateDTO;
@@ -16,21 +16,19 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication; // Import để lấy username
+import org.springframework.security.core.Authentication; 
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/admin/articles") // Base path cho admin articles
+@RequestMapping("/api/admin/articles") 
 @RequiredArgsConstructor
-@PreAuthorize("hasRole('ADMIN')") // Bảo vệ toàn bộ controller
+@PreAuthorize("hasRole('ADMIN')") 
 public class AdminArticleController {
 
     private static final Logger logger = LoggerFactory.getLogger(AdminArticleController.class);
     private final ArticleService articleService;
 
-    /**
-     * Lấy danh sách tất cả bài viết (cả draft và published) với bộ lọc.
-     */
+    
     @GetMapping
     public ResponseEntity<Page<ArticleSummaryDTO>> getAdminArticles(
             @RequestParam(required = false) String keyword,
@@ -41,9 +39,7 @@ public class AdminArticleController {
         return ResponseEntity.ok(articlePage);
     }
 
-    /**
-     * Lấy chi tiết một bài viết theo ID (bất kể trạng thái).
-     */
+    
     @GetMapping("/{id}")
     public ResponseEntity<ArticleDetailDTO> getArticleById(@PathVariable Long id) {
         logger.info("ADMIN GET /api/admin/articles/{}", id);
@@ -51,22 +47,18 @@ public class AdminArticleController {
         return ResponseEntity.ok(article);
     }
 
-    /**
-     * Tạo bài viết mới.
-     */
+    
     @PostMapping
     public ResponseEntity<ArticleDetailDTO> createArticle(
             @Valid @RequestBody ArticleCreateUpdateDTO dto,
-            Authentication authentication) { // Inject Authentication để lấy người tạo
+            Authentication authentication) { 
         String username = authentication.getName();
         logger.info("ADMIN POST /api/admin/articles - User '{}' creating article: {}", username, dto.getTitle());
         ArticleDetailDTO createdArticle = articleService.createArticle(dto, username);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdArticle);
     }
 
-    /**
-     * Cập nhật bài viết.
-     */
+    
     @PutMapping("/{id}")
     public ResponseEntity<ArticleDetailDTO> updateArticle(
             @PathVariable Long id,
@@ -76,9 +68,7 @@ public class AdminArticleController {
         return ResponseEntity.ok(updatedArticle);
     }
 
-    /**
-     * Xóa bài viết.
-     */
+    
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteArticle(@PathVariable Long id) {
         logger.warn("ADMIN DELETE /api/admin/articles/{} - Deleting article", id);
@@ -86,19 +76,15 @@ public class AdminArticleController {
         return ResponseEntity.noContent().build();
     }
 
-    /**
-     * Publish bài viết.
-     */
-    @PatchMapping("/{id}/publish") // Dùng PATCH vì chỉ thay đổi trạng thái
+    
+    @PatchMapping("/{id}/publish") 
     public ResponseEntity<ArticleDetailDTO> publishArticle(@PathVariable Long id) {
         logger.info("ADMIN PATCH /api/admin/articles/{}/publish - Publishing article", id);
         ArticleDetailDTO publishedArticle = articleService.publishArticle(id);
         return ResponseEntity.ok(publishedArticle);
     }
 
-    /**
-     * Unpublish bài viết (chuyển về draft).
-     */
+    
     @PatchMapping("/{id}/unpublish")
     public ResponseEntity<ArticleDetailDTO> unpublishArticle(@PathVariable Long id) {
         logger.info("ADMIN PATCH /api/admin/articles/{}/unpublish - Unpublishing article", id);

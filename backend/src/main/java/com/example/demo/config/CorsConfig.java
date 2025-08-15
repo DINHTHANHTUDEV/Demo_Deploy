@@ -10,23 +10,23 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class CorsConfig {
 
     @Value("${allowed.origins:http://localhost:5174,http://localhost:5173}")
-    private String[] allowedOrigins; // Biến chứa các origin được phép
+    private String[] allowedOrigins; 
 
     @Bean
     public WebMvcConfigurer corsConfigurer() {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/api/**") // <<< Giữ lại /api/** nếu API của bạn có tiền tố này
-                        // Hoặc dùng "/**" nếu muốn áp dụng cho tất cả các đường dẫn
+                registry.addMapping("/api/**") 
+                        
 
-                        // .allowedOrigins("http://localhost:5174","http://localhost:5173") // Dòng cũ đã comment
-                        .allowedOrigins(allowedOrigins) // <<< *** THÊM DÒNG NÀY ĐỂ SỬ DỤNG BIẾN MÔI TRƯỜNG ***
+                        
+                        .allowedOrigins(allowedOrigins) 
 
-                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH") // Các phương thức HTTP cho phép
-                        .allowedHeaders("*") // Cho phép tất cả các header
-                        .allowCredentials(true) // Cho phép gửi cookie/authentication headers
-                        .maxAge(3600); // Thời gian cache cấu hình CORS (giây)
+                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH") 
+                        .allowedHeaders("*") 
+                        .allowCredentials(true) 
+                        .maxAge(3600); 
             }
         };
     }

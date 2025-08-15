@@ -16,14 +16,14 @@ public class RegisterRequestDTO {
 
     @NotBlank(message = "Password is required")
     @Size(min = 6, max = 100, message = "Password must be between 6 and 100 characters")
-    private String password; // Frontend sẽ gửi password đã confirm
+    private String password; 
 
-    // Tùy chọn: Có thể thêm các trường khác
+    
     @Size(max = 150, message = "Full name must be less than 150 characters")
     private String fullName;
 
-    // @NotBlank(message = "Email is required") // Bỏ NotBlank nếu email không bắt buộc
-    // @Email(message = "Invalid email format")
-    // @Size(max = 100, message = "Email must be less than 100 characters")
-    // private String email;
+    
+    
+    
+    
 }

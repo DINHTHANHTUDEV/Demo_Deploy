@@ -8,12 +8,12 @@ public class ArticleDetailDTO {
     private Long id;
     private String title;
     private String slug;
-    private String content; // Nội dung đầy đủ
+    private String content; 
     private String featuredImageUrl;
     private String authorUsername;
-    private String authorFullName; // Tên đầy đủ tác giả
+    private String authorFullName; 
     private LocalDateTime publishedAt;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private boolean IsPublished; // Trạng thái đã publish hay chưa
+    private boolean IsPublished; 
 }

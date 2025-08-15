@@ -17,16 +17,13 @@ public class ShippingMethodController {
 
     private final ShippingMethodService shippingMethodService;
 
-    /**
-     * Endpoint PUBLIC để lấy danh sách các phương thức vận chuyển đang hoạt động.
-     * Dùng cho cả guest và user trong trang checkout.
-     */
+    
     @GetMapping("/active")
     public ResponseEntity<List<ShippingMethodDTO>> getActiveMethods() {
         List<ShippingMethodDTO> methods = shippingMethodService.getActiveShippingMethods();
         return ResponseEntity.ok(methods);
     }
 
-    // Có thể thêm các endpoint khác cho admin quản lý PTVC sau này
-    // ví dụ: GET /, POST /, PUT /{id}, DELETE /{id} (bảo vệ bằng hasRole('ADMIN'))
+    
+    
 }

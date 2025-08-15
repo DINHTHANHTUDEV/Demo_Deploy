@@ -12,5 +12,5 @@ public class ContactInfoDTO {
     private String phone;
     private String email;
     private String workingHours;
-    // Thêm các trường khác nếu cần (mapUrl,...)
+    
 }

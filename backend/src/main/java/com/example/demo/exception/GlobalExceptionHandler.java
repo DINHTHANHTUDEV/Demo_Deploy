@@ -10,10 +10,10 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-@ControllerAdvice // Đánh dấu lớp này xử lý exception toàn cục
+@ControllerAdvice 
 public class GlobalExceptionHandler {
 
-    // Bắt cụ thể ResourceNotFoundException
+    
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<Object> handleResourceNotFoundException(
             ResourceNotFoundException ex, WebRequest request) {
@@ -22,7 +22,7 @@ public class GlobalExceptionHandler {
         body.put("timestamp", LocalDateTime.now());
         body.put("status", HttpStatus.NOT_FOUND.value());
         body.put("error", "Not Found");
-        body.put("message", ex.getMessage()); // Lấy message từ exception
+        body.put("message", ex.getMessage()); 
         body.put("path", request.getDescription(false).replace("uri=", "")); // Lấy đường dẫn gây lỗi
 
         return new ResponseEntity<>(body, HttpStatus.NOT_FOUND);
@@ -39,13 +39,13 @@ public class GlobalExceptionHandler {
         body.put("timestamp", LocalDateTime.now());
         body.put("status", HttpStatus.INTERNAL_SERVER_ERROR.value());
         body.put("error", "Internal Server Error");
-//        body.put("message", "An unexpected error occurred: " + ex.getMessage()); // Không nên lộ quá chi tiết lỗi trong production
+
         body.put("message", ex.getMessage());
         body.put("path", request.getDescription(false).replace("uri=", ""));
 
         // Log lỗi chi tiết ở đây cho dev
-        System.err.println("Unhandled exception: " + ex); // Thay bằng logger chuẩn
-        ex.printStackTrace(); // In stack trace ra console (chỉ nên làm khi dev)
+        System.err.println("Unhandled exception: " + ex); 
+        ex.printStackTrace(); 
 
 
         return new ResponseEntity<>(body, HttpStatus.INTERNAL_SERVER_ERROR);

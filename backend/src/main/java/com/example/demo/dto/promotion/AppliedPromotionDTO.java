@@ -9,10 +9,10 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AppliedPromotionDTO {
-    private boolean success; // Áp dụng thành công hay không
-    private String message; // Thông báo (thành công hoặc lỗi)
-    private String appliedCode; // Mã đã áp dụng (nếu thành công)
-    private BigDecimal discountAmount; // Số tiền giảm giá (nếu thành công)
-    private BigDecimal finalAmount; // Số tiền cuối cùng (nếu thành công) - tùy chọn
-    private Integer promotionId; // ID của promotion đã áp dụng (nếu thành công) - để lưu vào Order
+    private boolean success; 
+    private String message; 
+    private String appliedCode; 
+    private BigDecimal discountAmount; 
+    private BigDecimal finalAmount; 
+    private Integer promotionId; 
 }

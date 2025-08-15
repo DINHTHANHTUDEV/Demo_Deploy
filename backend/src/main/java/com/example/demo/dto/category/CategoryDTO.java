@@ -11,5 +11,5 @@ public class CategoryDTO {
     private Integer id;
     private String name;
     private String slug;
-    // Không cần description hoặc danh sách products ở đây cho API danh sách danh mục
+    
 }

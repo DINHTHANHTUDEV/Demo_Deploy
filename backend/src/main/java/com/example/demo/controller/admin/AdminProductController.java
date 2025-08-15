@@ -20,55 +20,47 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/admin/products")
-@PreAuthorize("hasRole('ADMIN')") // Bảo vệ toàn bộ controller
+@PreAuthorize("hasRole('ADMIN')") 
 @RequiredArgsConstructor
 public class AdminProductController {
 
     private final ProductService productService;
-    private static final Logger logger = LoggerFactory.getLogger(AdminProductController.class); // Thêm logger
+    private static final Logger logger = LoggerFactory.getLogger(AdminProductController.class); 
 
-    /**
-     * Lấy danh sách tất cả sản phẩm cho admin (kể cả inactive).
-     */
-    @GetMapping // Endpoint này đã tồn tại, chỉ cần thêm tham số
+    
+    @GetMapping 
     public ResponseEntity<Page<ProductDetailDTO>> getAllProducts(
-            // <<< THÊM CÁC THAM SỐ LỌC >>>
+            
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) Integer categoryId,
             @RequestParam(required = false) Boolean isActive,
-            // <<< Pageable giữ nguyên hoặc sửa sort mặc định >>>
+            
             @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
 
         logger.info("GET /api/admin/products - Fetching products with filters: keyword={}, categoryId={}, isActive={}, pageable={}",
                 keyword, categoryId, isActive, pageable);
 
-        // Gọi service mới với các tham số lọc
+        
         Page<ProductDetailDTO> productPage = productService.findAdminProducts(keyword, categoryId, isActive, pageable);
         return ResponseEntity.ok(productPage);
     }
-    /**
-     * Lấy chi tiết một sản phẩm theo ID (kể cả inactive).
-     */
+    
     @GetMapping("/{productId}")
     public ResponseEntity<ProductDetailDTO> getProductById(@PathVariable Integer productId) {
         ProductDetailDTO product = productService.getProductByIdForAdmin(productId);
         return ResponseEntity.ok(product);
     }
 
-    /**
-     * Tạo sản phẩm mới.
-     */
+    
     @PostMapping
     public ResponseEntity<ProductDetailDTO> createProduct(
             @Valid @RequestBody ProductCreateUpdateDTO createDto) {
         ProductDetailDTO createdProduct = productService.createProduct(createDto);
-        // Trả về 201 Created và thông tin sản phẩm vừa tạo
+        
         return ResponseEntity.status(HttpStatus.CREATED).body(createdProduct);
     }
 
-    /**
-     * Cập nhật thông tin sản phẩm.
-     */
+    
     @PutMapping("/{productId}")
     public ResponseEntity<ProductDetailDTO> updateProduct(
             @PathVariable Integer productId,
@@ -79,36 +71,31 @@ public class AdminProductController {
 
 
 
-    /**
-     * Endpoint mới để cập nhật trạng thái active/inactive của sản phẩm.
-     * @param productId ID sản phẩm.
-     * @param payload Request body dạng JSON, ví dụ: {"isActive": true}
-     * @return ProductDetailDTO đã cập nhật.
-     */
-    @PatchMapping("/{productId}/status") // <<< ENDPOINT MỚI (Dùng PATCH)
+    
+    @PatchMapping("/{productId}/status") 
     public ResponseEntity<ProductDetailDTO> toggleProductStatus(
             @PathVariable Integer productId,
-            @RequestBody Map<String, Boolean> payload) { // <<< Nhận Map đơn giản
+            @RequestBody Map<String, Boolean> payload) { 
 
-        Boolean newStatus = payload.get("isActive"); // Lấy giá trị từ Map
+        Boolean newStatus = payload.get("isActive"); 
         if (newStatus == null) {
             logger.warn("PATCH /api/admin/products/{}/status - Missing 'isActive' in request body.", productId);
             return ResponseEntity.badRequest().build();
         }
 
         logger.info("PATCH /api/admin/products/{}/status - Setting isActive to {}", productId, newStatus);
-        // Gọi hàm service mới đã tạo
+        
         ProductDetailDTO updatedProduct = productService.setProductStatus(productId, newStatus);
         return ResponseEntity.ok(updatedProduct);
     }
 
-    // Endpoint DELETE cũ có thể được sửa để gọi service mới hoặc bỏ đi
+    
     @DeleteMapping("/{productId}")
     public ResponseEntity<Void> deleteProduct(@PathVariable Integer productId) {
         logger.warn("DELETE /api/admin/products/{} - Deactivating product via soft delete (use PATCH /status instead for clarity)", productId);
-        // Gọi service mới để đảm bảo chỉ cập nhật isActive
-        productService.setProductStatus(productId, false); // Set thành inactive
-        return ResponseEntity.noContent().build(); // Trả về 204
+        
+        productService.setProductStatus(productId, false); 
+        return ResponseEntity.noContent().build(); 
     }
 
 }

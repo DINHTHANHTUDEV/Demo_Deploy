@@ -6,14 +6,14 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
-@Builder // Dùng Builder pattern để dễ tạo đối tượng
+@Builder 
 public class OrderSummaryDTO {
     private Integer orderId;
     private String orderStatus;
     private LocalDateTime orderDate;
-    private BigDecimal finalAmount; // Tổng tiền cuối cùng
+    private BigDecimal finalAmount; 
     private String paymentMethod;
-    private String successMessage; // Thông báo thành công
-    // Thêm các thông tin khác nếu cần (URL thanh toán online, mã đơn hàng...)
-    private String paymentUrl; // Nếu thanh toán online
+    private String successMessage; 
+    
+    private String paymentUrl; 
 }

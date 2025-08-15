@@ -16,6 +16,6 @@ public class ProductSummaryDTO {
     private BigDecimal price;
     private String imageUrl;
     private Integer stock;
-    // Có thể thêm tên danh mục nếu cần hiển thị ngay trên danh sách
-    // private String categoryName;
+    
+    
 }

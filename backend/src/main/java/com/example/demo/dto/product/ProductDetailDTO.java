@@ -1,4 +1,4 @@
-// src/main/java/com/example/demo/dto/ProductDetailDTO.java
+
 package com.example.demo.dto.product;
 
 import com.example.demo.dto.category.CategoryDTO;
@@ -25,5 +25,5 @@ public class ProductDetailDTO {
     private CategoryDTO category;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private Boolean isActive; // <<< ĐẢM BẢO TRƯỜNG NÀY TỒN TẠI VÀ ĐÚNG KIỂU Boolean
+    private Boolean isActive; 
 }

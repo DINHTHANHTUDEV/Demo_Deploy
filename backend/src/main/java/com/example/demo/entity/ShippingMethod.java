@@ -6,7 +6,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "shipping_methods", indexes = { // Đổi tên bảng và tên index
+@Table(name = "shipping_methods", indexes = { 
         @Index(name = "uk_shippingmethods_name", columnList = "name", unique = true)
 })
 @Getter
@@ -15,23 +15,23 @@ public class ShippingMethod {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id; // Integer cho SERIAL
+    private Integer id; 
 
-    @Column(name = "name", nullable = false, unique = true, length = 100) // Tên cột đã đúng
+    @Column(name = "name", nullable = false, unique = true, length = 100) 
     private String name;
 
-    @Column(name = "description", length = 255) // Tên cột đã đúng
+    @Column(name = "description", length = 255) 
     private String description;
 
-    @Column(name = "base_cost", nullable = false, precision = 18, scale = 2) // Tên cột đã đúng
+    @Column(name = "base_cost", nullable = false, precision = 18, scale = 2) 
     private BigDecimal baseCost;
 
-    @Column(name = "estimated_days_min") // Tên cột đã đúng
+    @Column(name = "estimated_days_min") 
     private Integer estimatedDaysMin;
 
-    @Column(name = "estimated_days_max") // Tên cột đã đúng
+    @Column(name = "estimated_days_max") 
     private Integer estimatedDaysMax;
 
-    @Column(name = "is_active", nullable = false) // Tên cột đã đúng
-    private Boolean isActive = true; // Boolean cho BOOLEAN
+    @Column(name = "is_active", nullable = false) 
+    private Boolean isActive = true; 
 }

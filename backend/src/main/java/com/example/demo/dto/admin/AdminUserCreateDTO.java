@@ -20,8 +20,8 @@ public class AdminUserCreateDTO {
     private String fullName;
 
     @NotBlank(message = "Role is required")
-    @Pattern(regexp = "ADMIN|CUSTOMER|SHIPPER", message = "Role must be ADMIN or CUSTOMER or SHIPPER") // Giới hạn role
+    @Pattern(regexp = "ADMIN|CUSTOMER|SHIPPER", message = "Role must be ADMIN or CUSTOMER or SHIPPER") 
     private String role;
 
-    private Boolean isActive = true; // Mặc định active khi tạo
+    private Boolean isActive = true; 
 }

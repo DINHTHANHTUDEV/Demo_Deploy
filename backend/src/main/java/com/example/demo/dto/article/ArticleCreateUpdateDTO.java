@@ -1,4 +1,4 @@
-// src/main/java/com/example/demo/dto/ArticleCreateUpdateDTO.java
+
 package com.example.demo.dto.article;
 
 import jakarta.validation.constraints.NotBlank;
@@ -17,11 +17,11 @@ public class ArticleCreateUpdateDTO {
     private String content;
 
     @Size(max = 500, message = "Tóm tắt không quá 500 ký tự")
-    private String excerpt; // Tóm tắt (tùy chọn)
+    private String excerpt; 
 
     @Size(max = 512, message = "URL ảnh không quá 512 ký tự")
-    // Có thể thêm @URL nếu muốn validate định dạng URL chặt chẽ
-    private String featuredImageUrl; // URL ảnh (tùy chọn)
+    
+    private String featuredImageUrl; 
 
-    // isPublished sẽ được xử lý riêng qua API publish/unpublish
+    
 }

@@ -1,4 +1,4 @@
-// src/main/java/com/example/demo/dto/CartDTO.java
+
 package com.example.demo.dto.cart;
 
 import lombok.Data;
@@ -8,10 +8,10 @@ import java.util.List;
 
 @Data
 public class CartDTO {
-    private Long cartId; // ID của giỏ hàng (có thể hữu ích ở frontend)
+    private Long cartId; 
     private List<CartItemDTO> items = new ArrayList<>();
-    private Integer totalItems; // Tổng số lượng các sản phẩm (tính cả quantity)
-    private BigDecimal subtotal; // Tổng tiền hàng (chưa tính ship, KM)
+    private Integer totalItems; 
+    private BigDecimal subtotal; 
 
     public CartDTO(Long cartId) {
         this.cartId = cartId;
@@ -19,7 +19,7 @@ public class CartDTO {
         this.subtotal = BigDecimal.ZERO;
     }
 
-    // Helper để tính toán khi build DTO (nếu cần)
+    
     public void calculateTotals() {
         this.totalItems = items.stream().mapToInt(CartItemDTO::getQuantity).sum();
         this.subtotal = items.stream()

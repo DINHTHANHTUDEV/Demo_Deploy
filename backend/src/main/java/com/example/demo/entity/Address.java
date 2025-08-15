@@ -7,60 +7,60 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
-// import java.util.Set; // Bỏ comment nếu cần OneToMany đến Orders
+
 
 @Entity
-@Table(name = "addresses") // Đổi tên bảng thành lowercase_underscore
+@Table(name = "addresses") 
 @Getter
 @Setter
 public class Address {
 
     @Id
-    // GenerationType.IDENTITY thường hoạt động với SERIAL/BIGSERIAL
+    
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id; // Giữ Long vì có thể là BIGSERIAL
+    private Long id; 
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_id", nullable = false) // Tên cột đã đúng
+    @JoinColumn(name = "user_id", nullable = false) 
     private User user;
 
-    @Column(name = "recipient_name", nullable = false, length = 150) // Tên cột đã đúng
+    @Column(name = "recipient_name", nullable = false, length = 150) 
     private String recipientName;
 
-    @Column(name = "recipient_phone", nullable = false, length = 20) // Tên cột đã đúng
+    @Column(name = "recipient_phone", nullable = false, length = 20) 
     private String recipientPhone;
 
-    @Column(name = "street_address", nullable = false, length = 500) // Tên cột đã đúng
+    @Column(name = "street_address", nullable = false, length = 500) 
     private String streetAddress;
 
-    @Column(name = "ward", length = 100) // Tên cột đã đúng
+    @Column(name = "ward", length = 100) 
     private String ward;
 
-    @Column(name = "district", nullable = false, length = 100) // Tên cột đã đúng
+    @Column(name = "district", nullable = false, length = 100) 
     private String district;
 
-    @Column(name = "city", nullable = false, length = 100) // Tên cột đã đúng
+    @Column(name = "city", nullable = false, length = 100) 
     private String city;
 
-    // Bỏ cột country nếu không có trong SQL migration
-    // @Column(name = "country", nullable = false, length = 10)
-    // private String country = "VN";
+    
+    
+    
 
-    @Column(name = "is_default_shipping", nullable = false) // Tên cột đã đúng
-    private Boolean isDefaultShipping = false; // Đổi thành Boolean cho BOOLEAN
+    @Column(name = "is_default_shipping", nullable = false) 
+    private Boolean isDefaultShipping = false; 
 
-    @Column(name = "is_default_billing", nullable = false) // Tên cột đã đúng
-    private Boolean isDefaultBilling = false; // Đổi thành Boolean cho BOOLEAN
+    @Column(name = "is_default_billing", nullable = false) 
+    private Boolean isDefaultBilling = false; 
 
-    @Column(name = "created_at", nullable = false, updatable = false) // Tên cột đã đúng
+    @Column(name = "created_at", nullable = false, updatable = false) 
     @CreationTimestamp
-    private LocalDateTime createdAt; // LocalDateTime cho TIMESTAMP
+    private LocalDateTime createdAt; 
 
-    @Column(name = "updated_at", nullable = false) // Tên cột đã đúng
+    @Column(name = "updated_at", nullable = false) 
     @UpdateTimestamp
-    private LocalDateTime updatedAt; // LocalDateTime cho TIMESTAMP
+    private LocalDateTime updatedAt; 
 
-    // Quan hệ ngược lại tới Orders nếu cần
-    // @OneToMany(mappedBy = "shippingAddress")
-    // private Set<Order> ordersShippedHere;
+    
+    
+    
 }

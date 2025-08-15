@@ -1,4 +1,4 @@
-// src/main/java/com/example/demo/service/impl/ChatServiceImpl.java
+
 package com.example.demo.service.impl;
 
 import com.example.demo.service.ChatService;
@@ -20,12 +20,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@Service // Annotation @Service ở đây
-public class ChatServiceImpl implements ChatService { // Implement interface
+@Service 
+public class ChatServiceImpl implements ChatService { 
 
-    private static final Logger logger = LoggerFactory.getLogger(ChatServiceImpl.class); // Logger dùng tên class Impl
+    private static final Logger logger = LoggerFactory.getLogger(ChatServiceImpl.class); 
 
-    // --- Giữ nguyên System Instructions và các fields/dependencies ---
+    
     private static final String SYSTEM_INSTRUCTIONS = """
             Bạn là trợ lý ảo của website Tượng Gỗ Phong Thủy HV. Nhiệm vụ của bạn là trả lời các câu hỏi của khách hàng một cách lịch sự, hữu ích và tập trung vào các sản phẩm và thông tin có trên website.
             Thông tin cốt lõi về website:
@@ -51,56 +51,56 @@ public class ChatServiceImpl implements ChatService { // Implement interface
     private final RestTemplate restTemplate;
     private final ObjectMapper objectMapper;
 
-    @Value("${gemini.api.key}")
+    @Value("${ai.api.key}")
     private String apiKey;
 
-    @Value("${gemini.api.url}")
+    @Value("${ai.api.url}")
     private String apiUrl;
 
-    // Constructor giữ nguyên (tên class thay đổi)
+    
     public ChatServiceImpl(RestTemplate restTemplate, ObjectMapper objectMapper) {
         this.restTemplate = restTemplate;
         this.objectMapper = objectMapper;
     }
 
-    @Override // Thêm @Override
-    public String getGeminiResponse(String userMessage, List<Map<String, Object>> history) {
+    @Override 
+    public String getAIResponse(String userMessage, List<Map<String, Object>> history) {
         logger.info("Sending message to Gemini: User='{}', History size={}", userMessage, history != null ? history.size() : 0);
 
         if (!StringUtils.hasText(userMessage)) {
             return "Vui lòng nhập câu hỏi của bạn.";
         }
-        // Kiểm tra API Key và URL
+        
         if (!StringUtils.hasText(apiKey) || !StringUtils.hasText(apiUrl)) {
             logger.error("Gemini API Key or URL is not configured properly in application properties.");
             return "Lỗi cấu hình: Không thể kết nối đến dịch vụ chat.";
         }
-        if ("YOUR_API_KEY_HERE".equals(apiKey) || apiKey.length() < 10) { // Thêm kiểm tra cơ bản key
+        if ("YOUR_API_KEY_HERE".equals(apiKey) || apiKey.length() < 10) { 
             logger.warn("Potentially invalid API Key configured. Please verify Gemini API Key.");
             return "Dịch vụ chat chưa được cấu hình API Key hợp lệ.";
         }
 
 
-        // --- Xây dựng request body ---
+        
         Map<String, Object> requestBody = new HashMap<>();
         List<Map<String, Object>> contents = new ArrayList<>();
 
-        // Xử lý System Instructions và History (logic này cần chính xác theo API của Gemini)
-        // Cách tiếp cận: Luôn đặt instructions vào đầu nếu có thể, hoặc ghép vào message đầu tiên.
+        
+        
         boolean instructed = false;
         if (history != null && !history.isEmpty()) {
-            // Giới hạn lịch sử để tránh request quá lớn
-            int historyLimit = 6; // Ví dụ: 6 tin nhắn (3 lượt user/model)
+            
+            int historyLimit = 6; 
             int startIndex = Math.max(0, history.size() - historyLimit);
             List<Map<String, Object>> limitedHistory = history.subList(startIndex, history.size());
 
-            // Kiểm tra xem tin nhắn đầu tiên trong lịch sử có phải là system instruction không (cách đơn giản)
+            
             if (!limitedHistory.isEmpty() && "user".equals(limitedHistory.get(0).get("role"))) {
                 Map<String, Object> firstUserMessage = limitedHistory.get(0);
                 if (firstUserMessage.containsKey("parts") && firstUserMessage.get("parts") instanceof List) {
                     List<Map<String, Object>> parts = (List<Map<String, Object>>) firstUserMessage.get("parts");
                     if (!parts.isEmpty() && parts.get(0).containsKey("text") && parts.get(0).get("text").toString().startsWith("Bạn là trợ lý ảo")) {
-                        // Có vẻ như instruction đã có trong lịch sử, không cần thêm lại
+                        
                         instructed = true;
                         logger.debug("System instructions likely already present in history.");
                     }
@@ -109,10 +109,10 @@ public class ChatServiceImpl implements ChatService { // Implement interface
             contents.addAll(limitedHistory);
         }
 
-        // Tạo nội dung tin nhắn người dùng
+        
         Map<String, Object> userMessagePart = new HashMap<>();
         String finalUserMessage = userMessage;
-        // Nếu chưa có instruction, ghép vào đầu tin nhắn user hiện tại
+        
         if (!instructed) {
             logger.debug("Prepending system instructions to the first user message.");
             finalUserMessage = SYSTEM_INSTRUCTIONS + "\n\n---\n\nHỏi:\n" + userMessage;
@@ -126,12 +126,12 @@ public class ChatServiceImpl implements ChatService { // Implement interface
 
         requestBody.put("contents", contents);
 
-        // (Optional) Generation Config
-        // Map<String, Object> generationConfig = Map.of("temperature", 0.7, "maxOutputTokens", 800);
-        // requestBody.put("generationConfig", generationConfig);
+        
+        
+        
 
 
-        // --- Gọi API ---
+        
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
 
@@ -139,12 +139,12 @@ public class ChatServiceImpl implements ChatService { // Implement interface
         String urlWithKey = apiUrl + "?key=" + apiKey;
 
         try {
-            logger.trace("Sending request to Gemini API. URL: {}, Body JSON: {}", urlWithKey, objectMapper.writeValueAsString(requestBody)); // Log JSON body
+            logger.trace("Sending request to Gemini API. URL: {}, Body JSON: {}", urlWithKey, objectMapper.writeValueAsString(requestBody)); 
             ResponseEntity<String> response = restTemplate.postForEntity(urlWithKey, entity, String.class);
 
             if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
                 logger.debug("Received successful response from Gemini API. Status: {}", response.getStatusCode());
-                return parseGeminiResponse(response.getBody()); // Gọi helper private
+                return parseGeminiResponse(response.getBody()); 
             } else {
                 logger.error("Gemini API request failed. Status: {}, Body: {}", response.getStatusCode(), response.getBody());
                 return "Xin lỗi, tôi không thể xử lý yêu cầu của bạn lúc này (Lỗi API: " + response.getStatusCodeValue() + ").";
@@ -162,15 +162,11 @@ public class ChatServiceImpl implements ChatService { // Implement interface
         }
     }
 
-    /**
-     * Helper method private để parse JSON response từ Gemini API.
-     * @param responseBody Chuỗi JSON response.
-     * @return Nội dung text hoặc thông báo lỗi.
-     */
+    
     private String parseGeminiResponse(String responseBody) {
         try {
             JsonNode rootNode = objectMapper.readTree(responseBody);
-            // Cấu trúc Gemini chuẩn: candidates[0].content.parts[0].text
+            
             JsonNode candidates = rootNode.path("candidates");
             if (candidates.isArray() && !candidates.isEmpty()) {
                 JsonNode firstCandidate = candidates.path(0);
@@ -183,7 +179,7 @@ public class ChatServiceImpl implements ChatService { // Implement interface
                         return firstPart.path("text").asText();
                     }
                 }
-                // Kiểm tra lý do kết thúc (ví dụ: SAFETY)
+                
                 String finishReason = firstCandidate.path("finishReason").asText();
                 if ("SAFETY".equalsIgnoreCase(finishReason)) {
                     logger.warn("Gemini response blocked due to SAFETY finish reason.");
@@ -191,18 +187,18 @@ public class ChatServiceImpl implements ChatService { // Implement interface
                 }
                 if ("RECITATION".equalsIgnoreCase(finishReason)) {
                     logger.warn("Gemini response potentially blocked due to RECITATION finish reason.");
-                    // Có thể trả về thông báo chung hoặc nội dung bị chặn (nếu có)
+                    
                     return "Xin lỗi, có vấn đề với nội dung phản hồi được tạo ra.";
                 }
                 if (StringUtils.hasText(finishReason) && !"STOP".equalsIgnoreCase(finishReason)) {
                     logger.warn("Gemini response finished with unexpected reason: {}", finishReason);
-                    // Có thể trả về nội dung rỗng hoặc thông báo lỗi nếu không có text
+                    
                     if (parts.isArray() && !parts.isEmpty() && parts.path(0).has("text")) {
-                        return parts.path(0).path("text").asText(); // Trả về text nếu có dù finish reason lạ
+                        return parts.path(0).path("text").asText(); 
                     }
                 }
             }
-            // Nếu không tìm thấy cấu trúc mong đợi
+            
             logger.warn("Could not find expected text structure in Gemini response: {}", responseBody);
             return "Xin lỗi, phản hồi nhận được không đúng định dạng mong muốn.";
         } catch (Exception e) {

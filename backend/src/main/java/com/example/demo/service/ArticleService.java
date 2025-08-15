@@ -1,4 +1,4 @@
-// src/main/java/com/example/demo/service/ArticleService.java
+
 package com.example.demo.service;
 
 import com.example.demo.dto.article.ArticleCreateUpdateDTO;
@@ -9,46 +9,31 @@ import org.springframework.data.domain.Pageable;
 
 public interface ArticleService {
 
-    // --- User Facing ---
+    
     Page<ArticleSummaryDTO> getPublishedArticles(Pageable pageable);
 
     ArticleDetailDTO getPublishedArticleBySlug(String slug);
 
-    // --- Admin Facing ---
+    
 
-    /**
-     * Lấy danh sách tất cả bài viết cho admin (cả publish và draft) với bộ lọc.
-     */
-    Page<ArticleSummaryDTO> getAdminArticles(String keyword, Boolean isPublished, Pageable pageable); // <<< MỚI
+    
+    Page<ArticleSummaryDTO> getAdminArticles(String keyword, Boolean isPublished, Pageable pageable); 
 
-    /**
-     * Lấy chi tiết bài viết cho admin (bất kể trạng thái).
-     */
-    ArticleDetailDTO getArticleByIdAdmin(Long id); // <<< MỚI
+    
+    ArticleDetailDTO getArticleByIdAdmin(Long id); 
 
-    /**
-     * Tạo bài viết mới (mặc định là draft).
-     * Cần username của người tạo (lấy từ Principal).
-     */
-    ArticleDetailDTO createArticle(ArticleCreateUpdateDTO dto, String authorUsername); // <<< Sửa tham số
+    
+    ArticleDetailDTO createArticle(ArticleCreateUpdateDTO dto, String authorUsername); 
 
-    /**
-     * Cập nhật bài viết.
-     */
-    ArticleDetailDTO updateArticle(Long id, ArticleCreateUpdateDTO dto); // <<< MỚI
+    
+    ArticleDetailDTO updateArticle(Long id, ArticleCreateUpdateDTO dto); 
 
-    /**
-     * Xóa bài viết.
-     */
-    void deleteArticle(Long id); // <<< MỚI
+    
+    void deleteArticle(Long id); 
 
-    /**
-     * Publish một bài viết.
-     */
-    ArticleDetailDTO publishArticle(Long id); // <<< MỚI
+    
+    ArticleDetailDTO publishArticle(Long id); 
 
-    /**
-     * Unpublish (chuyển về draft) một bài viết.
-     */
-    ArticleDetailDTO unpublishArticle(Long id); // <<< MỚI
+    
+    ArticleDetailDTO unpublishArticle(Long id); 
 }

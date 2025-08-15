@@ -12,6 +12,6 @@ import java.math.BigDecimal;
 public class StatsDTO {
     private long totalOrders;
     private BigDecimal totalRevenue;
-    // private List<TopSellingProductDTO> topSellingProducts; // Có thể thêm sau
-    // Thêm các chỉ số khác nếu cần
+    
+    
 }

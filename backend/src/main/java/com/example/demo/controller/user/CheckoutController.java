@@ -19,9 +19,9 @@ public class CheckoutController {
 
     private final CheckoutService checkoutService;
 
-    // API Endpoint: GET /api/checkout/info
-    // Lấy thông tin cần thiết cho trang checkout (địa chỉ, PTVC)
-    // Yêu cầu đăng nhập
+    
+    
+    
     @GetMapping("/info")
     @PreAuthorize("isAuthenticated()")
     public ResponseEntity<CheckoutInfoDTO> getCheckoutInfo(Authentication authentication) {
@@ -31,22 +31,22 @@ public class CheckoutController {
     }
 
 
-    // API Endpoint: POST /api/checkout/place-order
-    // API chính để đặt hàng
+    
+    
     @PostMapping("/place-order")
-    // Cho phép cả user đã đăng nhập và guest (nếu không có PreAuthorize)
-    // Nếu chỉ cho user đăng nhập: @PreAuthorize("isAuthenticated()")
+    
+    
     public ResponseEntity<OrderSummaryDTO> placeOrder(
             @Valid @RequestBody PlaceOrderRequestDTO request,
-            Authentication authentication) { // authentication có thể null nếu guest
+            Authentication authentication) { 
 
         String username = (authentication != null && authentication.isAuthenticated()) ? authentication.getName() : null;
         OrderSummaryDTO orderSummary = checkoutService.placeOrder(request, username);
 
-        // Trả về 201 Created và thông tin tóm tắt đơn hàng
+        
         return ResponseEntity.status(HttpStatus.CREATED).body(orderSummary);
     }
 
-    // Có thể thêm API tính phí ship sau:
-    // @PostMapping("/calculate-shipping") ...
+    
+    
 }

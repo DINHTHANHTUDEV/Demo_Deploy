@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface OrderItemRepository extends JpaRepository<OrderItem, Integer> {
-    // Ít khi cần truy vấn trực tiếp OrderItem, thường thông qua Order
+    
 }

@@ -1,4 +1,4 @@
-// src/main/java/com/example/demo/service/impl/ProductReviewServiceImpl.java
+
 package com.example.demo.service.impl;
 
 import com.example.demo.dto.review.CreateReviewRequestDTO;
@@ -11,7 +11,7 @@ import com.example.demo.exception.ResourceNotFoundException;
 import com.example.demo.repository.ProductRepository;
 import com.example.demo.repository.ProductReviewRepository;
 import com.example.demo.repository.UserRepository;
-import com.example.demo.service.ProductReviewService; // Import interface
+import com.example.demo.service.ProductReviewService; 
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -35,11 +35,11 @@ public class ProductReviewServiceImpl implements ProductReviewService {
     @Transactional(readOnly = true)
     public Page<ProductReviewDTO> getApprovedReviewsByProductId(Integer productId, Pageable pageable) {
         logger.info("Fetching approved reviews for product ID: {} with pageable: {}", productId, pageable);
-        // Không cần kiểm tra product tồn tại ở đây vì query đã lọc theo productId
+        
         Page<ProductReview> reviewPage = reviewRepository.findByProductIdAndIsApprovedTrue(productId, pageable);
         logger.debug("Found {} approved reviews for product ID: {} on page {}", reviewPage.getNumberOfElements(), productId, pageable.getPageNumber());
-        // Sử dụng helper method private để map
-        return reviewPage.map(this::mapToProductReviewDTO); // Dòng này giữ nguyên
+        
+        return reviewPage.map(this::mapToProductReviewDTO); 
     }
 
     @Override
@@ -63,7 +63,7 @@ public class ProductReviewServiceImpl implements ProductReviewService {
             throw new BadRequestException("Bạn đã đánh giá sản phẩm này rồi.");
         }
 
-        // (Optional purchase check logic here)
+        
 
         ProductReview newReview = new ProductReview();
         newReview.setProduct(product);
@@ -73,25 +73,20 @@ public class ProductReviewServiceImpl implements ProductReviewService {
         }
         newReview.setRating(request.getRating());
         newReview.setComment(request.getComment() != null ? request.getComment().trim() : null);
-        // Giả sử isApproved mặc định là true hoặc được xử lý bởi entity listener/default value
+        
 
         ProductReview savedReview = reviewRepository.save(newReview);
         logger.info("Review created successfully with ID: {} by user '{}' (ID: {}) for product ID: {}",
                 savedReview.getId(), username, user.getId(), productId);
 
-        // (Optional updateProductAverageRating logic here)
+        
 
-        return mapToProductReviewDTO(savedReview); // Dòng này giữ nguyên
+        return mapToProductReviewDTO(savedReview); 
     }
 
-    // --- Private Helper Methods ---
+    
 
-    /**
-     * Chuyển đổi một ProductReview entity sang ProductReviewDTO.
-     * **Đã sửa: Loại bỏ trường isApproved không tồn tại trong DTO.**
-     * @param review ProductReview entity.
-     * @return ProductReviewDTO.
-     */
+    
     private ProductReviewDTO mapToProductReviewDTO(ProductReview review) {
         if (review == null) {
             return null;
@@ -103,21 +98,21 @@ public class ProductReviewServiceImpl implements ProductReviewService {
         }
         if (review.getUser() != null) {
             dto.setUsername(review.getUser().getUsername());
-            dto.setUserFullName(review.getUser().getFullName()); // Giữ lại trường này nếu nó tồn tại trong DTO của bạn
+            dto.setUserFullName(review.getUser().getFullName()); 
         } else {
             dto.setUsername("Người dùng ẩn danh");
-            dto.setUserFullName("Người dùng ẩn danh"); // Giữ lại trường này nếu nó tồn tại trong DTO của bạn
+            dto.setUserFullName("Người dùng ẩn danh"); 
             logger.warn("Review ID {} has a null user associated.", review.getId());
         }
         dto.setRating(review.getRating());
         dto.setComment(review.getComment());
         dto.setCreatedAt(review.getCreatedAt());
-        // dto.setIsApproved(review.getIsApproved()); // **ĐÃ LOẠI BỎ DÒNG NÀY**
+        
 
         return dto;
     }
 
-    // (Placeholder checkUserPurchase)
-    // (Placeholder updateProductAverageRating)
+    
+    
 
 }

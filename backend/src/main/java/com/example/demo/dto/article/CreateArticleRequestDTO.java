@@ -12,16 +12,16 @@ public class CreateArticleRequestDTO {
     private String title;
 
     @NotBlank(message = "Content is required")
-    @Size(min = 50, message = "Content must be at least 50 characters") // Độ dài tối thiểu
+    @Size(min = 50, message = "Content must be at least 50 characters") 
     private String content;
 
     @Size(max = 500, message = "Excerpt cannot exceed 500 characters")
-    private String excerpt; // Tóm tắt có thể null
+    private String excerpt; 
 
     @Size(max = 512, message = "Image URL cannot exceed 512 characters")
-    private String featuredImageUrl; // URL ảnh có thể null
+    private String featuredImageUrl; 
 
-    // slug sẽ được tạo tự động ở backend
-    // user_id sẽ lấy từ Principal
-    // is_published sẽ mặc định là false (cần admin duyệt)
+    
+    
+    
 }

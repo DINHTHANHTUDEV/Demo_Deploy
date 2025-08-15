@@ -1,4 +1,4 @@
-// src/main/java/com/example/demo/dto/CartItemDTO.java
+
 package com.example.demo.dto.cart;
 
 import lombok.AllArgsConstructor;
@@ -12,9 +12,9 @@ import java.math.BigDecimal;
 public class CartItemDTO {
     private Integer productId;
     private String productName;
-    private String slug; // Thêm slug để tạo link
-    private String imageUrl; // Thêm ảnh để hiển thị
+    private String slug; 
+    private String imageUrl; 
     private Integer quantity;
-    private BigDecimal price; // Giá đơn vị tại thời điểm lấy giỏ hàng
-    private BigDecimal lineTotal; // Tổng tiền của dòng này (price * quantity)
+    private BigDecimal price; 
+    private BigDecimal lineTotal; 
 }

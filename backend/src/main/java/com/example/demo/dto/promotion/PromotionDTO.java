@@ -1,4 +1,4 @@
-// src/main/java/com/example/demo/dto/PromotionDTO.java
+
 package com.example.demo.dto.promotion;
 
 import lombok.Data;
@@ -21,5 +21,5 @@ public class PromotionDTO {
     private Boolean isActive;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private String targetTiers; // <<< THÊM TRƯỜNG NÀY
+    private String targetTiers; 
 }

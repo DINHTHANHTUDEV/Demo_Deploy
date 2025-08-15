@@ -5,7 +5,7 @@ import lombok.Data;
 @Data
 public class AddressDTO {
     private Long id;
-    // Không cần userId ở đây
+    
     private String recipientName;
     private String recipientPhone;
     private String streetAddress;

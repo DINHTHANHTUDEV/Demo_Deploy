@@ -1,4 +1,4 @@
-// src/main/java/com/example/demo/repository/PromotionRepository.java
+
 package com.example.demo.repository;
 
 import com.example.demo.entity.Promotion;
@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface PromotionRepository extends JpaRepository<Promotion, Integer>, JpaSpecificationExecutor<Promotion> { // <<< THÊM KẾ THỪA
+public interface PromotionRepository extends JpaRepository<Promotion, Integer>, JpaSpecificationExecutor<Promotion> { 
 
     Optional<Promotion> findByCodeIgnoreCase(String code);
 

@@ -1,4 +1,4 @@
-// src/main/java/com/example/demo/service/ProductReviewService.java
+
 package com.example.demo.service;
 
 import com.example.demo.dto.review.CreateReviewRequestDTO;

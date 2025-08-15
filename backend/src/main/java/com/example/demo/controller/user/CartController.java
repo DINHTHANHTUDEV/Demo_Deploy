@@ -1,11 +1,11 @@
-// src/main/java/com/example/demo/controller/CartController.java
+
 package com.example.demo.controller.user;
 
 import com.example.demo.dto.cart.AddItemRequestDTO;
 import com.example.demo.dto.cart.CartDTO;
 import com.example.demo.dto.cart.UpdateItemQuantityRequestDTO;
 import com.example.demo.service.CartService;
-import jakarta.servlet.http.HttpServletRequest; // Để lấy header
+import jakarta.servlet.http.HttpServletRequest; 
 import jakarta.validation.Valid;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -23,25 +23,23 @@ import org.springframework.web.bind.annotation.*;
 public class CartController {
 
     private static final Logger logger = LoggerFactory.getLogger(CartController.class);
-    private static final String CART_SESSION_HEADER = "X-Cart-Session-Id"; // Tên header chuẩn
+    private static final String CART_SESSION_HEADER = "X-Cart-Session-Id"; 
 
     private final CartService cartService;
 
-    // Helper lấy username hoặc null
+    
     private String getUsername(Authentication authentication) {
         return (authentication != null && authentication.isAuthenticated() && !"anonymousUser".equals(authentication.getName()))
                 ? authentication.getName()
                 : null;
     }
 
-    // Helper lấy session ID từ header
+    
     private String getCartSessionId(HttpServletRequest request) {
         return request.getHeader(CART_SESSION_HEADER);
     }
 
-    /**
-     * Lấy giỏ hàng hiện tại.
-     */
+    
     @GetMapping
     public ResponseEntity<CartDTO> getCart(Authentication authentication, HttpServletRequest request) {
         String username = getUsername(authentication);
@@ -51,9 +49,7 @@ public class CartController {
         return ResponseEntity.ok(cart);
     }
 
-    /**
-     * Thêm một sản phẩm vào giỏ hàng.
-     */
+    
     @PostMapping("/items")
     public ResponseEntity<CartDTO> addItem(
             @Valid @RequestBody AddItemRequestDTO addItemRequest,
@@ -66,9 +62,7 @@ public class CartController {
         return ResponseEntity.ok(updatedCart);
     }
 
-    /**
-     * Cập nhật số lượng của một sản phẩm trong giỏ hàng.
-     */
+    
     @PutMapping("/items/{productId}")
     public ResponseEntity<CartDTO> updateItemQuantity(
             @PathVariable Integer productId,
@@ -82,9 +76,7 @@ public class CartController {
         return ResponseEntity.ok(updatedCart);
     }
 
-    /**
-     * Xóa một sản phẩm khỏi giỏ hàng.
-     */
+    
     @DeleteMapping("/items/{productId}")
     public ResponseEntity<CartDTO> removeItem(
             @PathVariable Integer productId,
@@ -97,9 +89,7 @@ public class CartController {
         return ResponseEntity.ok(updatedCart);
     }
 
-    /**
-     * Xóa toàn bộ các sản phẩm trong giỏ hàng.
-     */
+    
     @DeleteMapping
     public ResponseEntity<CartDTO> clearCart(Authentication authentication, HttpServletRequest request) {
         String username = getUsername(authentication);
@@ -109,23 +99,23 @@ public class CartController {
         return ResponseEntity.ok(clearedCart);
     }
 
-    // === ENDPOINT MỚI CHO MERGE CART ===
+    
     @PostMapping("/merge")
-    @PreAuthorize("isAuthenticated()") // Chỉ user đã đăng nhập mới được merge
+    @PreAuthorize("isAuthenticated()") 
     public ResponseEntity<CartDTO> mergeCart(
-            @RequestBody MergeCartRequestDTO mergeRequest, // Tạo DTO này
+            @RequestBody MergeCartRequestDTO mergeRequest, 
             Authentication authentication) {
 
         String username = getUsername(authentication);
         if (username == null) {
-            // Dòng này gần như không bao giờ xảy ra vì có @PreAuthorize
+            
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
         String guestSessionId = mergeRequest.getGuestSessionId();
         logger.info("POST /cart/merge - User: {}, Merging Session: {}", username, guestSessionId);
 
         if (guestSessionId == null || guestSessionId.isBlank()) {
-            return ResponseEntity.badRequest().body(null); // Hoặc trả về lỗi cụ thể
+            return ResponseEntity.badRequest().body(null); 
         }
 
         CartDTO mergedCart = cartService.mergeGuestCartToUserCart(guestSessionId, username);
@@ -136,5 +126,5 @@ public class CartController {
     private static class MergeCartRequestDTO {
         private String guestSessionId;
     }
-    // ===================================
+    
 }

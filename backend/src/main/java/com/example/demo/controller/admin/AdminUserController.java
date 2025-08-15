@@ -1,10 +1,10 @@
-// src/main/java/com/example/demo/controller/AdminUserController.java
+
 package com.example.demo.controller.admin;
 
 import com.example.demo.dto.admin.AdminUserDetailDTO;
 import com.example.demo.dto.admin.AdminUserListDTO;
 import com.example.demo.entity.User;
-import com.example.demo.service.UserService; // Hoặc AdminUserService
+import com.example.demo.service.UserService; 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -15,19 +15,17 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Map; // Import Map
+import java.util.Map; 
 
 @RestController
 @RequestMapping("/api/admin/users")
 @RequiredArgsConstructor
-@PreAuthorize("hasRole('ADMIN')") // Bảo vệ toàn bộ controller
+@PreAuthorize("hasRole('ADMIN')") 
 public class AdminUserController {
 
-    private final UserService userService; // Hoặc AdminUserService
+    private final UserService userService; 
 
-    /**
-     * Lấy danh sách khách hàng (phân trang, lọc, sắp xếp).
-     */
+    
     @GetMapping
     public ResponseEntity<Page<AdminUserListDTO>> getCustomers(
             @RequestParam(required = false) String keyword,
@@ -39,39 +37,33 @@ public class AdminUserController {
         return ResponseEntity.ok(customerPage);
     }
 
-    /**
-     * Lấy chi tiết một khách hàng.
-     */
+    
     @GetMapping("/{userId}")
     public ResponseEntity<AdminUserDetailDTO> getCustomerDetail(@PathVariable Integer userId) {
         AdminUserDetailDTO customerDetail = userService.getCustomerDetail(userId);
         return ResponseEntity.ok(customerDetail);
     }
 
-    /**
-     * Cập nhật bậc (tier) của khách hàng.
-     */
+    
     @PutMapping("/{userId}/tier")
     public ResponseEntity<AdminUserListDTO> updateCustomerTier(
             @PathVariable Integer userId,
-            @Valid @RequestBody Map<String, String> payload) { // Nhận tier mới qua body dạng JSON {"newTier": "GOLD"}
+            @Valid @RequestBody Map<String, String> payload) { 
 
         String newTier = payload.get("newTier");
         if (newTier == null || newTier.isBlank()) {
-            return ResponseEntity.badRequest().build(); // Hoặc trả về lỗi cụ thể
+            return ResponseEntity.badRequest().build(); 
         }
         User updatedUser = userService.updateCustomerTier(userId, newTier);
-        // Trả về DTO list để cập nhật nhanh trên bảng nếu cần
-        return ResponseEntity.ok(userService.mapToAdminUserListDTO(updatedUser)); // Cần thêm hàm map này vào service
+        
+        return ResponseEntity.ok(userService.mapToAdminUserListDTO(updatedUser)); 
     }
 
-    /**
-     * Cập nhật trạng thái hoạt động (khóa/mở khóa) của khách hàng.
-     */
+    
     @PutMapping("/{userId}/status")
     public ResponseEntity<AdminUserListDTO> updateCustomerStatus(
             @PathVariable Integer userId,
-            @Valid @RequestBody Map<String, Boolean> payload) { // Nhận status mới qua body dạng JSON {"isActive": false}
+            @Valid @RequestBody Map<String, Boolean> payload) { 
 
         Boolean isActive = payload.get("isActive");
         if (isActive == null) {

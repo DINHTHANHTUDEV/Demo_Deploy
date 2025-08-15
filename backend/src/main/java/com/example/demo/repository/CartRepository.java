@@ -10,7 +10,7 @@ import java.util.Optional;
 public interface CartRepository extends JpaRepository<Cart, Long> {
     Optional<Cart> findByUserId(Integer userId);
     Optional<Cart> findBySessionId(String sessionId);
-    // Optional: Tìm cart của user hoặc session (ưu tiên user nếu có)
+    
     default Optional<Cart> findActiveCart(Integer userId, String sessionId) {
         if (userId != null) {
             return findByUserId(userId);

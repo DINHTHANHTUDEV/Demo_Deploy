@@ -1,4 +1,4 @@
-// src/main/java/com/example/demo/dto/AddItemRequestDTO.java
+
 package com.example.demo.dto.cart;
 
 import jakarta.validation.constraints.Min;
@@ -12,5 +12,5 @@ public class AddItemRequestDTO {
 
     @NotNull(message = "Quantity is required")
     @Min(value = 1, message = "Quantity must be at least 1")
-    private Integer quantity = 1; // Mặc định là 1
+    private Integer quantity = 1; 
 }
