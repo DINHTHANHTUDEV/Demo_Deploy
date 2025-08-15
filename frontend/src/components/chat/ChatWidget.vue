@@ -91,7 +91,7 @@
 <script setup>
 import {ref, onMounted, onBeforeUnmount, nextTick} from 'vue';
 // ----- THAY THẾ BẰNG ĐƯỜNG DẪN ĐÚNG ĐẾN SERVICE CỦA BẠN -----
-import {sendMessageToGemini} from '@/http/chatbox/chatService.js';
+import {sendMessageToAI} from '@/http/chatbox/chatService.js';
 // -------------------------------------------------------------
 // import { Offcanvas } from 'bootstrap'; // <<< KHÔNG DÙNG Offcanvas JS, tự quản lý state hiển thị
 import DOMPurify from 'dompurify';
@@ -179,7 +179,7 @@ const sendMessage = async () => {
 
   try {
     // ----- GỌI BACKEND API -----
-    const response = await sendMessageToGemini(userMsgText, historyToSend);
+    const response = await sendMessageToAI(userMsgText, historyToSend);
     // --------------------------
     if (response && response.data && response.data.reply) { // <<< Kiểm tra response.data.reply
       messages.value.push({role: 'model', parts: [{text: response.data.reply}]}); // <<< Lấy từ response.data.reply

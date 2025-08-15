@@ -7,7 +7,7 @@ import apiClient from '../axios.js';
  * @param {Array<object>} history Lịch sử chat gần đây (mảng các object { role: 'user'/'model', parts: [{text: '...'}] }).
  * @returns Promise chứa response dạng { reply: string }
  */
-export const sendMessageToGemini = (message, history = []) => {
+export const sendMessageToAI = (message, history = []) => {
   if (!message || message.trim() === '') {
     return Promise.reject(new Error("Message cannot be empty"));
   }
